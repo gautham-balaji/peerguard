@@ -1,0 +1,8 @@
+[
+  {"id":"agent-customs","name":"Agent Customs","base":"https://montbaga.github.io/agent-customs","action":"inspect_agent_network","arg":"url","wants":"network"},
+  {"id":"agentguard","name":"AgentGuard","base":"https://ahmed-za55.github.io/agentguard","action":"audit_agent_site","arg":"url","wants":"folder"},
+  {"id":"trustdesk","name":"TrustDesk","base":"https://ghea12.github.io/trustdesk","action":"validate_agent_site","arg":"url","wants":"network"},
+  {"id":"petri","name":"Petri","base":"https://petri-agents.vercel.app","action":"check_site","arg":"url","wants":"network"},
+  {"id":"glassbox","name":"Glassbox","base":"https://glassbox.kittenlabs.dev","action":"run_conformance_audit","arg":"url","wants":"folder"},
+  {"id":"openweb-trust-hub","name":"OpenWeb Trust Hub","base":"https://openweb-trust-hub-493778987621.us-central1.run.app","action":"verify_agent_trust","arg":"targetUrl","wants":"network"}
+]

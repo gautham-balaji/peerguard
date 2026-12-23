@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PeerGuard checker probe</title>
+<pre id="log">Running…</pre>
+<script type="module">
+import { ActionBridgeClient } from "../docs/runtime/action-transport.js";
+
+const limit = (promise, ms, what) => Promise.race([
+  promise,
+  new Promise((_, reject) => setTimeout(() => reject(new Error(`${what} timed out after ${ms / 1000} s`)), ms)),
+]);
+
+async function ask(checker, target) {
+  const started = performance.now();
+  // Some checkers want the site folder, others the network URL (folder + network name).
+  const address = checker.wants === "folder" ? target.replace(/[^/]+$/, "") : target;
+  const row = { checker: checker.id, target, ok: false };
+  let client;
+  try {
+    const manifest = await limit(fetch(`${checker.base}/agent-manifest.json`, { credentials: "omit" })
+      .then((response) => { if (!response.ok) throw new Error(`manifest HTTP ${response.status}`); return response.json(); }), 15000, "manifest");
+    const bridge = new URL(manifest.actions.bridge, `${checker.base}/`);
+    if (bridge.origin !== new URL(checker.base).origin) throw new Error("bridge is on another origin");
+    client = new ActionBridgeClient(bridge.href, manifest.brand);
+    await limit(client.connect(), 20000, "bridge");
+    const catalog = await limit(client.request("catalog"), 20000, "catalog");
+    const action = catalog.find((entry) => entry.name === checker.action);
+    if (!action) throw new Error(`${checker.action} is not shared; shared: ${catalog.map((entry) => entry.name).join(", ")}`);
+    if (action.effect !== "read") throw new Error(`${checker.action} is no longer a read`);
+    row.answer = await limit(client.request("execute", {
+      name: checker.action, args: { [checker.arg]: address }, requestId: crypto.randomUUID(), slyData: {},
+    }), 60000, "answer");
+    row.ok = true;
+  } catch (error) {
+    row.error = String(error.message || error);
+  } finally {
+    client?.dispose();
+  }
+  row.ms = Math.round(performance.now() - started);
+  return row;
+}
+
+const checkers = await (await fetch("./checkers.json")).json();
+const targets = new URLSearchParams(location.search).getAll("target");
+const rows = [];
+for (const target of targets) for (const checker of checkers) rows.push(await ask(checker, target));
+window.probeResults = rows;
+document.querySelector("#log").textContent = JSON.stringify(rows, null, 2);
+document.title = "done";
+</script>

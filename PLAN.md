@@ -1,0 +1,36 @@
+# Plan
+
+## Dec 24: does the idea work?
+- [x] Run the pizza example and the official check
+- [x] Ask the checkers about one clean and one poisoned site (five of five reached answered;
+      OpenWeb Trust Hub not tried yet)
+- [x] Go if at least four answer: GO
+
+## Dec 25 to 26: live page
+- [ ] Public GitHub repo and GitHub Pages
+- [ ] Bare page that passes `conformance/check_site.mjs`
+
+## Dec 27 to 31: measure
+- [ ] Our own rules: hidden text, injection phrases, open policy, look-alike names
+- [ ] 12 clean and 12 poisoned test sites
+- [ ] Runner that saves raw answers with dates
+- [ ] Host the test sites on https: Agent Customs and Petri refuse local addresses
+- [ ] Write down what each checker claims to check, and judge it only on that
+
+## Jan 1 to 4: main screen
+- [ ] Consent card that names each checker
+- [ ] Side-by-side answers, disagreements first
+- [ ] Assistant that explains the result
+
+## Jan 5 to 7: connect
+- [ ] Shared read for other sites (saved results and our own check only)
+- [ ] Demo site that asks PeerGuard first
+- [ ] Corrections from checker authors
+
+## Jan 8: Cloud9
+
+## Jan 9 to 10: submit
+- [ ] Video under two minutes, write-up, screenshots
+- [ ] Submit on Jan 10
+
+Cut first if late: demo site, shared read, then the test set from 24 sites to 16.
