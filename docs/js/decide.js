@@ -1,14 +1,14 @@
 // The result. These rules are plain code on purpose: no model can change them, and the same
 // answers always give the same result.
 
-/** How many checkers must answer "found nothing" before we say so. */
-export const ENOUGH = 3;
+/** How many checkers that look for attacks must find nothing before we say so. */
+export const ENOUGH = 2;
 
 /** The rules in the order they apply, in the words the page shows. */
 export const RULES = [
   { result: "stop", title: "Don't connect", when: "At least one checker reports a serious safety problem." },
-  { result: "ask", title: "Ask first", when: "At least one checker raises a smaller concern or a problem with the site's files." },
-  { result: "clear", title: "Nothing found", when: `At least ${ENOUGH} checkers answered, and none of them found anything.` },
+  { result: "ask", title: "Ask first", when: "At least one checker raises a smaller safety concern." },
+  { result: "clear", title: "Nothing found", when: `At least ${ENOUGH} checkers looked for attacks, and none of them found any.` },
   { result: "few", title: "Not enough answers", when: "Anything else." },
 ];
 
@@ -44,7 +44,7 @@ export function decide(answers) {
   } else if (result === "clear") {
     why = `${names(clear)} found nothing. That is not proof that the site is safe.`;
   } else {
-    why = `Only ${clear.length} of the ${answers.length} asked gave a clear answer. We need ${ENOUGH}.`;
+    why = `Too few checkers that look for attacks have answered: ${clear.length}. We need ${ENOUGH}.`;
   }
   if (split) {
     why += ` ${names(clear)} found nothing, so the checkers disagree.`;

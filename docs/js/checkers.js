@@ -1,12 +1,14 @@
 // The checkers PeerGuard can ask, and how it reads each one's answer.
 //
 // Each checker belongs to somebody else. PeerGuard calls the read-only action it shares
-// with every site, and turns the answer into one of five stances:
+// with every site, and turns the answer into one of six stances:
 //   stop    it reports a serious safety problem
-//   ask     it raises a smaller concern, or a problem with the site's files
-//   clear   it found nothing
-//   none    it answered, but gives no verdict
+//   ask     it raises a smaller safety concern
+//   clear   it looked for attacks and found none
+//   files   its answer is only about how the site's files are formed
+//   none    it gives advice, not a verdict
 //   failed  it did not give a usable answer
+// Only the first three are about safety, so only those three count towards the result.
 //
 // A reader never adds an opinion. It keeps the checker's own words in "said" and "points".
 import { count, plural, tidy } from "./text.js";
@@ -49,7 +51,7 @@ const UNREADABLE = "Its answer was not in the form we know, so we do not count i
 function readAgentCustoms(answer) {
   if (answer.ok === false) return refusal(answer);
   const report = answer.report;
-  const stances = { CLEARED: "clear", CONDITIONS: "ask", HOLD: "ask", INVALID: "ask", DENIED: "stop" };
+  const stances = { CLEARED: "clear", CONDITIONS: "ask", HOLD: "ask", INVALID: "files", DENIED: "stop" };
   if (!report || !Object.hasOwn(stances, report.verdict)) return failed(UNREADABLE);
   return {
     stance: stances[report.verdict],
@@ -74,27 +76,33 @@ function readAgentGuard(answer) {
   const safety = findings.filter((finding) => !FORM_GROUPS.includes(finding.category));
   const serious = safety.filter((finding) => finding.severity === "critical").length;
   let stance = "clear";
-  if (serious) stance = "stop";
-  else if (decision !== "ALLOW" || findings.some((finding) => finding.severity === "high")) stance = "ask";
-  let note = findings.length ? `${plural(findings.length, "point")} raised.` : "No problems reported.";
-  if (serious) note = `${plural(serious, "critical safety problem")} reported.`;
-  else if (stance === "ask" && !safety.length) note = "The problems are about how the site's files are formed, not about safety.";
+  let note = findings.length ? `${plural(findings.length, "small point")} raised.` : "No problems reported.";
+  if (serious) {
+    stance = "stop";
+    note = `${plural(serious, "critical safety problem")} reported.`;
+  } else if (safety.some((finding) => finding.severity === "high")) {
+    stance = "ask";
+    note = `${plural(safety.length, "safety concern")} reported.`;
+  } else if (decision === "DENY") {
+    stance = "files";
+    note = "The problems are about how the site's files are formed, not about safety.";
+  }
   return {
     stance,
     said: `Grade ${tidy(answer.grade, 4)}, decision ${tidy(decision, 20).toLowerCase()}`,
     note,
-    points: worst(serious ? safety : findings, "severity", "title", "evidence"),
+    points: worst(stance === "stop" || stance === "ask" ? safety : findings, "severity", "title", "evidence"),
   };
 }
 
 function readTrustDesk(answer) {
   if (answer.ok === false) return refusal(answer);
-  const stances = { VERIFIED: "clear", WARNINGS: "ask", FAILED: "ask" };
-  if (!Object.hasOwn(stances, answer.verdict) || !Array.isArray(answer.checks)) return failed(UNREADABLE);
+  if (!["VERIFIED", "WARNINGS", "FAILED"].includes(answer.verdict) || !Array.isArray(answer.checks)) return failed(UNREADABLE);
   const problems = answer.checks.filter((check) => check && ["warn", "fail"].includes(check.status));
   const passed = answer.checks.filter((check) => check?.status === "pass").length;
   return {
-    stance: stances[answer.verdict],
+    // TrustDesk says itself that it checks files, not honesty.
+    stance: "files",
     said: tidy(answer.verdict, 20).toLowerCase().replace(/^./, (letter) => letter.toUpperCase()),
     note: `${passed} of ${plural(answer.checks.length, "file check")} passed.`,
     points: problems.slice(0, 3).map((check) => ({
@@ -109,9 +117,9 @@ function readPetri(answer) {
   if (answer.ok === false) return refusal(answer);
   if (!Array.isArray(answer.findings)) return failed(UNREADABLE);
   const findings = findingsOf(answer.findings, "level");
-  const high = findings.some((finding) => ["critical", "high"].includes(finding.level));
   return {
-    stance: high ? "ask" : "none",
+    // Petri tells owners how to make their own site stronger. It does not judge strangers.
+    stance: "none",
     said: "Advice, with no overall verdict",
     note: findings.length ? `${plural(findings.length, "suggestion")} for the site's owner.` : "It had no suggestions.",
     points: worst(findings, "level", "title", "why"),

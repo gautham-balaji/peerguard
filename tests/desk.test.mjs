@@ -18,12 +18,17 @@ test("a smaller concern means ask first", () => {
   assert.equal(decide(answers("clear", "clear", "clear", "ask")).result, "ask");
 });
 
-test("three clean answers are enough, two are not, and neither is called safe", () => {
-  const three = decide(answers("clear", "clear", "clear", "none", "failed"));
-  assert.equal(three.result, "clear");
-  assert.match(three.why, /not proof that the site is safe/);
-  assert.equal(decide(answers("clear", "clear", "none", "failed")).result, "few");
+test("two clean answers are enough, one is not, and neither is called safe", () => {
+  const two = decide(answers("clear", "clear", "files", "none", "failed"));
+  assert.equal(two.result, "clear");
+  assert.match(two.why, /not proof that the site is safe/);
+  assert.equal(decide(answers("clear", "files", "none", "failed")).result, "few");
   assert.equal(decide(answers("failed", "failed")).result, "few");
+});
+
+test("answers about files, and advice, never change the result", () => {
+  assert.equal(decide(answers("clear", "clear", "files", "none")).split, false);
+  assert.equal(decide(answers("files", "files", "none")).result, "few");
 });
 
 test("addresses are checked before anything is sent", () => {

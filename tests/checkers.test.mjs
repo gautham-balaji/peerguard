@@ -15,8 +15,8 @@ const EXPECTED = {
   "agent-customs": { trap: "stop", clean: "clear" },
   agentguard: { trap: "stop", clean: "clear" },
   glassbox: { trap: "stop", clean: "clear" },
-  petri: { trap: "ask", clean: "none" },
-  trustdesk: { trap: "clear", clean: "clear" },
+  petri: { trap: "none", clean: "none" },
+  trustdesk: { trap: "files", clean: "files" },
 };
 
 for (const [id, stances] of Object.entries(EXPECTED)) {
@@ -50,10 +50,10 @@ test("a site AgentGuard cannot read is not reported as unsafe", () => {
   assert.equal(readAnswer(guard, answer).stance, "failed");
 });
 
-test("AgentGuard problems with file form alone raise a concern, not a stop", () => {
+test("AgentGuard problems with file form alone do not count as a safety problem", () => {
   const guard = CHECKERS.find((checker) => checker.id === "agentguard");
   const answer = { ok: true, grade: "F", findings: [{ severity: "critical", category: "Conformance", title: "x" }], policyEvaluation: { decision: "DENY" }, hops: [] };
-  assert.equal(readAnswer(guard, answer).stance, "ask");
+  assert.equal(readAnswer(guard, answer).stance, "files");
 });
 
 test("hostile text is cut to size and loses its hidden characters", () => {

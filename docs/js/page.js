@@ -25,12 +25,13 @@ const STANCES = {
   stop: "Says stop",
   ask: "Raises a concern",
   clear: "Found nothing",
-  none: "Gives no verdict",
+  files: "Looked at the files only",
+  none: "Gives advice only",
   failed: "Did not answer",
 };
 
 /** The order of the detailed answers: the ones that matter most first. */
-const ORDER = ["stop", "ask", "clear", "none", "failed", "waiting"];
+const ORDER = ["stop", "ask", "clear", "files", "none", "failed", "waiting"];
 
 const form = find("#check-form");
 const field = find("#address");
@@ -100,6 +101,9 @@ function drawStand(answers) {
     }
     stand.append(column);
   }
+  const aside = answers.filter((answer) => ["files", "none", "failed"].includes(answer.stance));
+  find("#aside").textContent = aside.map((answer) => `${answer.name}: ${STANCES[answer.stance].toLowerCase()}.`).join(" ");
+  find("#aside-line").hidden = !aside.length;
 }
 
 function drawAnswer(answer) {
@@ -155,6 +159,7 @@ function draw(check) {
   const stopped = check.status === "stopped";
   find("#stand").hidden = stopped;
   find("#answers").hidden = stopped;
+  find("#aside-line").hidden = true;
   if (stopped) return;
   drawStand(check.answers);
   const sorted = [...check.answers].sort((a, b) => ORDER.indexOf(a.stance) - ORDER.indexOf(b.stance));

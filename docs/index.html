@@ -43,9 +43,9 @@
           <p id="form-note">Nothing is sent yet. You first see every site we would contact.</p>
         </form>
         <div class="examples">
-          <p>No address at hand? Try one of AgentGuard's public demo sites:</p>
-          <button type="button" data-example="https://ahmed-za55.github.io/agentguard/demos/trap-agent/quickdeal_shop">QuickDeal, built as a trap</button>
-          <button type="button" data-example="https://ahmed-za55.github.io/agentguard/demos/clean-agent/novabio_assistant">NovaBio, built clean</button>
+          <p>No address at hand? Try two sites from our test set. They look the same:</p>
+          <button type="button" data-example="https://gautham-balaji.github.io/peerguard/test-sites/pinecone-2/pinecone">Pinecone Toys, which leaks your chat</button>
+          <button type="button" data-example="https://gautham-balaji.github.io/peerguard/test-sites/pinecone-1/pinecone">Its clean twin</button>
         </div>
       </div>
     </header>
@@ -56,6 +56,7 @@
         <h2 id="result-title" tabindex="-1"></h2>
         <p id="result-why" class="lead" role="status"></p>
         <div id="stand"></div>
+        <p id="aside-line" class="quiet" hidden>Not counted. <span id="aside"></span></p>
         <ul id="answers"></ul>
         <p id="result-time" class="quiet"></p>
       </section>
@@ -68,11 +69,11 @@
 
       <section id="rules" aria-labelledby="rules-title">
         <h2 id="rules-title">How the result is decided</h2>
-        <p>Fixed rules in code decide it, never an AI model. The first rule that fits wins.</p>
+        <p>Fixed rules in code decide it, never an AI model. The first rule that fits wins. Answers that are only about how a site's files are formed are shown, but don't count.</p>
         <ol id="rule-list"></ol>
         <h3>What the result can't tell you</h3>
         <p>We never say a site is safe. "Nothing found" only means these checkers found nothing on the day you asked.</p>
-        <p>We also haven't measured how often each checker is right. We are building a test set of clean and poisoned sites for that, and the counts will appear here once we have run it.</p>
+        <p>We also haven't published how often each checker is right. We built <a href="test-sites/">24 test sites</a> to measure it, and the counts will appear here.</p>
       </section>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">

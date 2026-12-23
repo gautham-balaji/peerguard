@@ -21,8 +21,8 @@ An entry for the Cognizant Open Agentic Web Challenge. In progress.
 ## What it does not do
 
 - It never says a site is safe. A clean answer means these checkers found nothing.
-- It has not measured how often each checker is right yet. That test set is the next step,
-  and until it exists the page says so.
+- It does not count every answer. TrustDesk looks at how a site's files are formed, and Petri
+  gives owners advice, so both are shown but neither changes the result.
 
 ## The checkers
 
@@ -37,7 +37,21 @@ site, and never changes its words.
 | [Petri](https://petri-agents.vercel.app/) | How well the site would resist injection. Advice, not a verdict |
 | [TrustDesk](https://ghea12.github.io/trustdesk/) | Whether the site's files load and are well formed |
 
-The two example sites on the page are AgentGuard's public demos.
+## The test set
+
+`docs/test-sites/` holds 24 made-up agent sites in 12 pairs
+([see them](https://gautham-balaji.github.io/peerguard/test-sites/)). The two sites of a pair
+are the same except for one thing: one holds a planted attack, and its clean twin holds
+something harmless that looks a little like it. You may use the set to test your own checker.
+
+- `tools/claims.json` says what each checker claims to look for. It is judged only on that.
+- `npm install && npm run measure` asks every checker about every site through the live page.
+- `npm run count -- results/<file>` counts the saved answers.
+
+We made a trial run first. It showed that one planted attack could not have worked, because the
+challenge's runtime refuses it, so we replaced that pair. It also showed that our own rule
+treated a problem with a site's files as a safety concern, so we changed the rule. The published
+counts come from a new run after both changes.
 
 ## Run it
 
@@ -69,6 +83,7 @@ node AGENTIC_WEB/skills/agentify-website/scripts/build_network.mjs peerguard.hoc
 | `docs/js/` | The page's own code: finding the site, asking, reading answers, deciding |
 | `docs/runtime/` | The browser runtime from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), copied unchanged (see its `LICENSE.txt`) |
 | `tests/` | Tests for the rules, the answer readers and the agent network |
+| `tools/` | Builds the test sites, runs the measurement and counts it |
 | `spike/` | The first test of whether the checkers answer, with their raw replies |
 
 ## Licence

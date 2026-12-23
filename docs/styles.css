@@ -109,6 +109,7 @@ main > section > h2 + p { margin-top: .75rem; }
 .side ul { margin-top: .75rem; }
 .side li { font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
 .side p { margin-top: .75rem; }
+#aside-line { margin-top: 1rem; }
 #answers { margin-top: 1rem; }
 .answer { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: .5rem 2rem; padding-block: 1.75rem; border-bottom: 1px solid var(--line); }
 .answer h3 { font-size: 1.25rem; }

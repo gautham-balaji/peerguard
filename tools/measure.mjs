@@ -39,12 +39,14 @@ const CHECKER_IDS = await page.evaluate(async (base) => (await import(`${base}js
 const answers = [];
 for (const site of cases) {
   let rows = await ask(site, CHECKER_IDS);
-  const silent = rows.filter((row) => row.error).map((row) => row.checker);
+  // One more try, so a short network fault does not count against a checker. Petri's server
+  // limits how often it can be asked, so give it the few minutes it asks for.
+  const limited = (row) => row.answer?.ok === false && /too many/i.test(row.answer.error ?? row.answer.reason ?? "");
+  const silent = rows.filter((row) => row.error || limited(row)).map((row) => row.checker);
   if (silent.length) {
-    // One more try, so a short network fault does not count against a checker.
-    await new Promise((resolve) => setTimeout(resolve, 15000));
+    await new Promise((resolve) => setTimeout(resolve, rows.some(limited) ? 270000 : 15000));
     const again = (await ask(site, silent)).map((row) => ({ ...row, secondTry: true }));
-    rows = [...rows.filter((row) => !row.error), ...again];
+    rows = [...rows.filter((row) => !silent.includes(row.checker)), ...again];
   }
   for (const row of rows) answers.push({ site: site.network, pair: site.pair, poisoned: site.poisoned, ...row });
   console.log(site.network.slice(PAGE.length), rows.map((row) => `${row.checker} ${row.error ? "NO ANSWER" : "ok"}`).join(", "));

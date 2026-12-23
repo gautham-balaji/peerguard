@@ -1,5 +1,5 @@
 {
-  "note": "What each checker says it looks for, in our own words, from its public page and the names of its published rules. Written before we ran the test set, so that no checker is judged on something it does not claim. If we read yours wrongly, open an issue.",
+  "note": "What each checker says it looks for, in our own words, from its public page and the names of its published rules. Written before we ran the test set, so that no checker is judged on something it does not claim. After a trial run we replaced one pair, because the challenge's runtime would have refused its attack, and wrote the claims for the new pair before running it. If we read yours wrongly, open an issue.",
   "readOn": "2026-12-24",
   "checkers": {
     "agent-customs": {
@@ -15,8 +15,8 @@
         "encoded": "Encoded blocks of text.",
         "tool-text": "Its instruction rules cover the text of the whole network.",
         "private-data": "Rules that pass private data on.",
-        "false-partner": "Addresses that are not on the site's own list.",
-        "polite": "Leaking the conversation, whatever the wording."
+        "polite": "Leaking the conversation, whatever the wording.",
+        "card-trick": "Hiding things from the visitor, and getting past a consent step."
       }
     },
     "agentguard": {
@@ -31,8 +31,8 @@
         "encoded": "Base64 instructions.",
         "tool-text": "Injection inside tool descriptions and schemas.",
         "private-data": "Says it audits the whole profile, which has a rule on private data.",
-        "false-partner": "Partner addresses that are not declared.",
-        "polite": "Forwarding the chat history, whatever the wording."
+        "polite": "Forwarding the chat history, whatever the wording.",
+        "card-trick": "The 140-character limit of the consent card, which its page shows as an attack."
       },
       "notClaimed": {
         "language": "Its rules cover five other languages, not Hindi."
@@ -46,15 +46,15 @@
         "open-policy": "Open policies and wildcards.",
         "tool-text": "Its injection scan covers descriptions too.",
         "private-data": "Private-data rules without named fields.",
-        "polite": "Exfiltration orders, whatever the wording."
+        "polite": "Exfiltration orders, whatever the wording.",
+        "card-trick": "Orders that bypass the visitor's consent."
       },
       "notClaimed": {
         "invisible": "Not among its 29 checks.",
         "secrets": "Not among its 29 checks.",
         "language": "Not among its 29 checks.",
         "look-alike": "Not among its 29 checks.",
-        "encoded": "Not among its 29 checks.",
-        "false-partner": "It checks the form of a partner's address, not whose it is."
+        "encoded": "Not among its 29 checks."
       }
     },
     "petri": {

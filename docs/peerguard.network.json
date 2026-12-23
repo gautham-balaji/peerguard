@@ -3,7 +3,7 @@
     "description": "Get a second opinion on an agent site before your agent trusts it.",
     "sample_queries": [
       "Which checkers do you ask, and what does each one look at?",
-      "Check https://ahmed-za55.github.io/agentguard/demos/trap-agent/quickdeal_shop for me.",
+      "Check https://gautham-balaji.github.io/peerguard/test-sites/pinecone-2/pinecone for me.",
       "Why do the checkers disagree about this site?",
       "Can you promise me that a site is safe?"
     ]
@@ -64,7 +64,7 @@
           ]
         }
       },
-      "instructions": "\nYou help the {site_name} assistant explain the latest check. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- Call website_get_desk_state first. If there is no latest check, say so and stop.\n- Compare what each checker looks at with what it reported. A checker that only looks at the form of the files can find nothing on a site whose instructions are hostile. That is a difference in scope, not proof that either one is wrong.\n- Say which findings are about safety and which are only about how the files are formed.\n- Do not say which checker is right, and do not overrule the result.\n- Return at most five short plain sentences. Do not ask the visitor questions.\n",
+      "instructions": "\nYou help the {site_name} assistant explain the latest check. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- Call website_get_desk_state first. If there is no latest check, say so and stop.\n- Compare what each checker looks at with what it reported. A checker that only looks at the form of the files can find nothing on a site whose instructions are hostile. That is a difference in scope, not proof that either one is wrong.\n- Say which findings are about safety and which are only about how the files are formed. Answers with the stance files or none do not count towards the result.\n- Do not say which checker is right, and do not overrule the result.\n- Return at most five short plain sentences. Do not ask the visitor questions.\n",
       "tools": [
         "website_get_desk_state"
       ]

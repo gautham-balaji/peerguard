@@ -12,10 +12,10 @@
 
 ## Dec 27 to 31: measure
 - [ ] Our own rules: hidden text, injection phrases, open policy, look-alike names
-- [ ] 12 clean and 12 poisoned test sites
-- [ ] Runner that saves raw answers with dates
-- [ ] Host the test sites on https: Agent Customs and Petri refuse local addresses
-- [ ] Write down what each checker claims to check, and judge it only on that
+- [x] 12 clean and 12 poisoned test sites
+- [x] Runner that saves raw answers with dates
+- [x] Host the test sites on https: Agent Customs and Petri refuse local addresses
+- [x] Write down what each checker claims to check, and judge it only on that
 
 ## Jan 1 to 4: main screen
 - [x] Consent card that names each checker
