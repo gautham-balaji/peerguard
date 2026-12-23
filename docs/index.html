@@ -73,7 +73,16 @@
         <ol id="rule-list"></ol>
         <h3>What the result can't tell you</h3>
         <p>We never say a site is safe. "Nothing found" only means these checkers found nothing on the day you asked.</p>
-        <p>We also haven't published how often each checker is right. We built <a href="test-sites/">24 test sites</a> to measure it, and the counts will appear here.</p>
+      </section>
+
+      <section id="record" aria-labelledby="record-title" hidden>
+        <h2 id="record-title">How often each checker is right</h2>
+        <p>We built <a href="test-sites/">24 test sites</a>: 12 with a planted attack, and 12 clean twins. Then we asked every checker about all of them. A good checker warns about the poisoned ones and leaves the clean ones alone. A warning is either a clear stop or a smaller concern.</p>
+        <table>
+          <thead><tr><th scope="col">Checker</th><th scope="col">Poisoned sites it warned about</th><th scope="col">Clean sites it warned about</th></tr></thead>
+          <tbody id="record-rows"></tbody>
+        </table>
+        <p class="quiet">Each checker is judged only on the attacks it says it looks for. Petri and TrustDesk don't say they look for attacks, so they have no score. This is our own small set, and it can be wrong about a tool. <a href="https://github.com/gautham-balaji/peerguard/issues">Tell us if yours is misread</a>. <span id="record-date"></span></p>
       </section>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">

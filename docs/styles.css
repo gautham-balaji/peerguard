@@ -137,6 +137,14 @@ main > section > h2 + p { margin-top: .75rem; }
 #rules h3 { margin-top: 2.5rem; font-size: 1.25rem; }
 #rules h3 ~ p { margin-top: .75rem; }
 
+#record table { width: 100%; margin-top: 1.5rem; border-collapse: collapse; }
+#record th, #record td { padding: .875rem 1.5rem .875rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+#record thead th { font-size: 1rem; color: var(--soft); vertical-align: bottom; line-height: 1.25; }
+#record td { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+#record td span { display: block; font-size: 1rem; font-weight: 400; color: var(--soft); }
+#record .together th, #record .together td { font-weight: 700; border-bottom: 0; }
+#record .quiet { margin-top: 1.25rem; }
+
 footer { background: var(--tint); padding-block: 2.5rem; font-size: 1rem; }
 footer p + p { margin-top: .75rem; }
 

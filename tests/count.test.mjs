@@ -8,6 +8,7 @@ test("warnings are counted on poisoned and on clean sites", () => {
   const rows = [...pair("a", "clear", "stop"), ...pair("b", "ask", "ask"), ...pair("c", "clear", "clear"), ...pair("d", "files", "none")];
   const count = countChecker(rows, ["a", "b", "c", "d"]);
   assert.deepEqual([count.caught, count.caughtOutOf], [2, 4]);
+  assert.deepEqual([count.stopped, count.falseStops], [1, 0]);
   assert.deepEqual(count.missed, ["c", "d"]);
   assert.deepEqual([count.falseAlarms, count.cleanOutOf], [1, 4]);
   assert.equal(count.toldApart, 1);

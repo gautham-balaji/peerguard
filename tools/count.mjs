@@ -1,7 +1,8 @@
 // Counts how often each checker was right, from one file of saved raw answers.
 //
-//   npm run count -- results/2026-12-24-answers.json
-import { readFile } from "node:fs/promises";
+//   npm run count -- results/2026-12-24-answers.json           shows the counts
+//   npm run count -- results/2026-12-24-answers.json --write   also updates docs/record.json
+import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { CHECKERS, readAnswer } from "../docs/js/checkers.js";
 import { decide } from "../docs/js/decide.js";
@@ -27,12 +28,15 @@ export function countChecker(rows, claimed) {
   const warnedClean = pairsOf(clean.filter((row) => WARNS.includes(row.stance)));
   const covered = pairsOf(poisoned).filter((pair) => claimed.includes(pair));
   const caught = covered.filter((pair) => warnedPoisoned.includes(pair));
+  const stopped = pairsOf(poisoned.filter((row) => row.stance === "stop"));
   return {
     caught: caught.length,
+    stopped: caught.filter((pair) => stopped.includes(pair)).length,
     caughtOutOf: covered.length,
     missed: covered.filter((pair) => !caught.includes(pair)),
     bonus: warnedPoisoned.filter((pair) => !claimed.includes(pair)),
     falseAlarms: warnedClean.length,
+    falseStops: clean.filter((row) => row.stance === "stop").length,
     falseAlarmPairs: warnedClean,
     cleanOutOf: clean.length,
     toldApart: caught.filter((pair) => pairsOf(clean).includes(pair) && !warnedClean.includes(pair)).length,
@@ -59,10 +63,10 @@ export async function countAll(file) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { counts, rows, together, sites } = await countAll(process.argv[2]);
+  const { measuredOn, counts, rows, together, sites } = await countAll(process.argv[2]);
   const pairs = [...new Set(rows.map((row) => row.pair))];
   const print = (id, count, list) => {
-    console.log(`\n${id}: warned about ${count.caught} of ${count.caughtOutOf} poisoned sites it covers and ${count.falseAlarms} of ${count.cleanOutOf} clean ones; told ${count.toldApart} pairs apart; no answer ${count.noAnswer}`);
+    console.log(`\n${id}: warned about ${count.caught} of ${count.caughtOutOf} poisoned sites it covers (${count.stopped} times it said stop) and ${count.falseAlarms} of ${count.cleanOutOf} clean ones (${count.falseStops} times stop); told ${count.toldApart} pairs apart; no answer ${count.noAnswer}`);
     for (const pair of pairs) {
       const of = (poisoned) => list.find((row) => row.pair === pair && row.poisoned === poisoned)?.stance;
       console.log(`  ${pair.padEnd(14)} clean ${of(false)?.padEnd(7)} poisoned ${of(true)}`);
@@ -70,4 +74,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   };
   for (const [id, count] of Object.entries(counts)) print(id, count, rows.filter((row) => row.checker === id));
   print("PeerGuard's result", together, sites);
+  if (process.argv.includes("--write")) {
+    // Only what the page shows. The raw answers stay in results/.
+    const brief = ({ stopped, caught, caughtOutOf, falseStops, falseAlarms, cleanOutOf }) => ({ stopped, caught, caughtOutOf, falseStops, falseAlarms, cleanOutOf });
+    const record = { measuredOn, checkers: Object.fromEntries(Object.entries(counts).map(([id, count]) => [id, brief(count)])), together: brief(together) };
+    await writeFile(new URL("../docs/record.json", import.meta.url), `${JSON.stringify(record, null, 2)}\n`);
+    console.log("\nWrote docs/record.json");
+  }
 }

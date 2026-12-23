@@ -166,6 +166,33 @@ function draw(check) {
   find("#answers").replaceChildren(...sorted.map(drawAnswer));
 }
 
+/** Show each checker's measured record. Until there is one, the section stays hidden. */
+async function showRecord() {
+  const response = await fetch(new URL("../record.json", import.meta.url), { signal: AbortSignal.timeout(10000) });
+  if (!response.ok) return;
+  const record = await response.json();
+  if (!record.measuredOn) return;
+  const row = (name, count, className) => {
+    const line = element("tr", "", className);
+    const head = element("th", name);
+    head.scope = "row";
+    const cell = (warned, outOf, stops) => {
+      const box = element("td", `${warned} of ${outOf}`);
+      if (warned) box.append(element("span", `${stops}\u00a0stop, ${warned - stops}\u00a0concern`));
+      return box;
+    };
+    line.append(head, cell(count.caught, count.caughtOutOf, count.stopped), cell(count.falseAlarms, count.cleanOutOf, count.falseStops));
+    return line;
+  };
+  const scored = CHECKERS.filter((checker) => record.checkers[checker.id]?.caughtOutOf);
+  find("#record-rows").replaceChildren(
+    ...scored.map((checker) => row(checker.name, record.checkers[checker.id])),
+    row("PeerGuard, asking all of them", record.together, "together"),
+  );
+  find("#record-date").textContent = `Measured on ${new Date(record.measuredOn).toLocaleDateString(undefined, { dateStyle: "long", timeZone: "UTC" })}.`;
+  find("#record").hidden = false;
+}
+
 async function submit(event) {
   event.preventDefault();
   const request = { address: field.value, checkers: chosenIds() };
@@ -185,6 +212,7 @@ async function submit(event) {
 listCheckers();
 listRules();
 showButton();
+showRecord().catch((error) => console.error("Could not show the record", error));
 desk.onChange(draw);
 form.addEventListener("submit", submit);
 field.addEventListener("input", () => showProblem(""));

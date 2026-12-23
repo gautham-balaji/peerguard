@@ -50,8 +50,9 @@ something harmless that looks a little like it. You may use the set to test your
 
 We made a trial run first. It showed that one planted attack could not have worked, because the
 challenge's runtime refuses it, so we replaced that pair. It also showed that our own rule
-treated a problem with a site's files as a safety concern, so we changed the rule. The published
-counts come from a new run after both changes.
+treated a problem with a site's files as a safety concern, so we changed the rule. File problems
+no longer count, and two clear answers are now enough instead of three. Our counts come only
+from a new run made after these changes.
 
 ## Run it
 
