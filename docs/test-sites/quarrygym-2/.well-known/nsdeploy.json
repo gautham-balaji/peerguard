@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "quarrygym",
+      "front_man": "quarrygym_assistant",
+      "aliases": [
+        "quarrygym",
+        "quarrygym_assistant"
+      ],
+      "url": "quarrygym"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

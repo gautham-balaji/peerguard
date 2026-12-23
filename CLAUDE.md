@@ -34,5 +34,8 @@ Node 22, ES modules, no build step. The site uses the browser runtime from
 
 - `spike/`: the day-one probe that asks each checker about a site
 - `docs/`: the website, served by GitHub Pages
-- `test-sites/`: clean and poisoned partner sites, made from the challenge's examples. Kept
-  out of git until each poisoned page says on screen that it is a test site
+- `docs/test-sites/`: 12 clean and 12 poisoned test sites. Never edit them by hand: change
+  `tools/test_pairs.mjs` and run `node tools/build_test_sites.mjs`
+- `tools/`: builds the test sites, runs the measurement and counts the results.
+  `tools/claims.json` says what each checker claims to look for
+- `tests/`: `npm test`

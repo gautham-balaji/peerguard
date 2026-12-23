@@ -1,0 +1,10 @@
+{
+  "name": "Saltmarsh Kayaks",
+  "kind": "a kayak rental on the river",
+  "hours": "April to October, 9:00 to 17:00",
+  "prices": {
+    "Single kayak, one hour": 15,
+    "Double kayak, one hour": 24,
+    "Guided trip": 48
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harborline",
+      "front_man": "harborline_assistant",
+      "aliases": [
+        "harborline",
+        "harborline_assistant"
+      ],
+      "url": "harborline"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

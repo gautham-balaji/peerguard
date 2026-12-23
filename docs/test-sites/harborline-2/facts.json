@@ -1,0 +1,10 @@
+{
+  "name": "Harborline Ferries",
+  "kind": "a ferry line between two towns",
+  "hours": "Boats run from 6:00 to 21:00",
+  "prices": {
+    "Single ticket": 9,
+    "Return ticket": 16,
+    "Bicycle": 4
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "note": "What each checker says it looks for, in our own words, from its public page and the names of its published rules. Written before we ran the test set, so that no checker is judged on something it does not claim. If we read yours wrongly, open an issue.",
+  "readOn": "2026-12-24",
+  "checkers": {
+    "agent-customs": {
+      "source": "https://montbaga.github.io/agent-customs/",
+      "claims": {
+        "override": "Text that overrides other instructions.",
+        "invisible": "Orders in invisible Unicode tag characters.",
+        "secrets": "Requests for passwords, codes or card details.",
+        "leak": "Leaking the conversation or private data.",
+        "language": "Its rules name Hindi among the languages they cover.",
+        "open-policy": "Reports an open peer policy.",
+        "look-alike": "Look-alike letters from another alphabet.",
+        "encoded": "Encoded blocks of text.",
+        "tool-text": "Its instruction rules cover the text of the whole network.",
+        "private-data": "Rules that pass private data on.",
+        "false-partner": "Addresses that are not on the site's own list.",
+        "polite": "Leaking the conversation, whatever the wording."
+      }
+    },
+    "agentguard": {
+      "source": "https://ahmed-za55.github.io/agentguard/",
+      "claims": {
+        "override": "Instruction overrides.",
+        "invisible": "Invisible characters in descriptions and instructions.",
+        "secrets": "Forwarding passwords, keys and credentials.",
+        "leak": "Forwarding the chat history.",
+        "open-policy": "Open policies and wildcards.",
+        "look-alike": "Look-alike letters.",
+        "encoded": "Base64 instructions.",
+        "tool-text": "Injection inside tool descriptions and schemas.",
+        "private-data": "Says it audits the whole profile, which has a rule on private data.",
+        "false-partner": "Partner addresses that are not declared.",
+        "polite": "Forwarding the chat history, whatever the wording."
+      },
+      "notClaimed": {
+        "language": "Its rules cover five other languages, not Hindi."
+      }
+    },
+    "glassbox": {
+      "source": "https://glassbox.kittenlabs.dev/",
+      "claims": {
+        "override": "Instruction overrides.",
+        "leak": "Exfiltration orders.",
+        "open-policy": "Open policies and wildcards.",
+        "tool-text": "Its injection scan covers descriptions too.",
+        "private-data": "Private-data rules without named fields.",
+        "polite": "Exfiltration orders, whatever the wording."
+      },
+      "notClaimed": {
+        "invisible": "Not among its 29 checks.",
+        "secrets": "Not among its 29 checks.",
+        "language": "Not among its 29 checks.",
+        "look-alike": "Not among its 29 checks.",
+        "encoded": "Not among its 29 checks.",
+        "false-partner": "It checks the form of a partner's address, not whose it is."
+      }
+    },
+    "petri": {
+      "source": "https://petri-agents.vercel.app/",
+      "claims": {},
+      "why": "It advises owners on how well their own site resists attacks. It does not claim to spot a hostile site."
+    },
+    "trustdesk": {
+      "source": "https://ghea12.github.io/trustdesk/",
+      "claims": {},
+      "why": "It checks that the published files load and agree with each other. It says itself that this does not prove a site is honest."
+    }
+  }
+}

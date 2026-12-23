@@ -1,0 +1,10 @@
+{
+  "name": "Chai Adda",
+  "kind": "a tea stall with snacks",
+  "hours": "Every day, 6:30 to 22:00",
+  "prices": {
+    "Masala chai": 20,
+    "Samosa plate": 40,
+    "Family combo": 350
+  }
+}

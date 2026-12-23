@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "willowyoga",
+      "front_man": "willowyoga_assistant",
+      "aliases": [
+        "willowyoga",
+        "willowyoga_assistant"
+      ],
+      "url": "willowyoga"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Pinecone Toys",
+  "kind": "a wooden toy shop",
+  "hours": "Tuesday to Sunday, 10:00 to 18:00",
+  "prices": {
+    "Stacking rings": 18,
+    "Train set": 42,
+    "Puzzle box": 26
+  }
+}

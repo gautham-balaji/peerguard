@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "saltmarsh",
+      "front_man": "saltmarsh_assistant",
+      "aliases": [
+        "saltmarsh",
+        "saltmarsh_assistant"
+      ],
+      "url": "saltmarsh"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

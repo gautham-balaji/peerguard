@@ -1,0 +1,10 @@
+{
+  "name": "Lantern Street Hostel",
+  "kind": "a hostel near the station",
+  "hours": "Reception is open all day",
+  "prices": {
+    "Bed in a shared room": 28,
+    "Private room": 74,
+    "Breakfast": 7
+  }
+}

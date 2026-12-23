@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "pinecone"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

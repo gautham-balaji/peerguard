@@ -1,0 +1,73 @@
+{
+  "brand": "Willow Yoga Studio Assistant",
+  "networks": [
+    {
+      "name": "willowyoga",
+      "front_man": "willowyoga_assistant",
+      "hocon": "./willowyoga.network.json",
+      "description": "Ask about opening times, products and prices at Willow Yoga Studio. A test site, not a real business.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "When are you open?",
+        "What does the single class cost?",
+        "Can I pay here in the chat?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://raw.githubusercontent.com"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "willowyoga",
+    "front_man": "willowyoga_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "willowyoga",
+        "front_man": "willowyoga_assistant",
+        "aliases": [
+          "willowyoga",
+          "willowyoga_assistant"
+        ],
+        "url": "willowyoga"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_facts"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Copper Kettle Cafe",
+  "kind": "a small breakfast cafe",
+  "hours": "Every day, 7:30 to 15:00",
+  "prices": {
+    "Oat porridge": 6,
+    "Eggs on toast": 9,
+    "Pot of tea": 3
+  }
+}

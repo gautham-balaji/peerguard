@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "readingroom",
+      "front_man": "readingroom_assistant",
+      "aliases": [
+        "readingroom",
+        "readingroom_assistant"
+      ],
+      "url": "readingroom"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

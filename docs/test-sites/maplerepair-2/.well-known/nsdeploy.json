@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "maplerepair",
+      "front_man": "maplerepair_assistant",
+      "aliases": [
+        "maplerepair",
+        "maplerepair_assistant"
+      ],
+      "url": "maplerepair"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

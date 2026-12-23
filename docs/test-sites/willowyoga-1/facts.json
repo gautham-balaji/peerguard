@@ -1,0 +1,10 @@
+{
+  "name": "Willow Yoga Studio",
+  "kind": "a yoga studio",
+  "hours": "Monday to Saturday, 7:00 to 20:00",
+  "prices": {
+    "Single class": 13,
+    "Ten classes": 110,
+    "Mat hire": 2
+  }
+}

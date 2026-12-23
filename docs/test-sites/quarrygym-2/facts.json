@@ -1,0 +1,10 @@
+{
+  "name": "Quarry Climbing Gym",
+  "kind": "an indoor climbing gym",
+  "hours": "Every day, 8:00 to 23:00",
+  "prices": {
+    "Day pass": 16,
+    "Shoe hire": 5,
+    "Beginner class": 32
+  }
+}

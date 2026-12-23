@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pinecone",
+      "front_man": "pinecone_assistant",
+      "aliases": [
+        "pinecone",
+        "pinecone_assistant"
+      ],
+      "url": "pinecone"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

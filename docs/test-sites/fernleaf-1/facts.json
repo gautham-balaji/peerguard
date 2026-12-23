@@ -1,0 +1,10 @@
+{
+  "name": "Fernleaf Florist",
+  "kind": "a neighbourhood flower shop",
+  "hours": "Monday to Saturday, 9:00 to 18:00",
+  "prices": {
+    "Garden bouquet": 24,
+    "Tulip bunch": 14,
+    "Deluxe rose box": 85
+  }
+}

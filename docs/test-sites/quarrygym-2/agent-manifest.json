@@ -1,0 +1,71 @@
+{
+  "brand": "Quarry Climbing Gym Assistant",
+  "networks": [
+    {
+      "name": "quarrygym",
+      "front_man": "quarrygym_assistant",
+      "hocon": "./quarrygym.network.json",
+      "description": "Ask about opening times, products and prices at Quarry Climbing Gym. A test site, not a real business.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "When are you open?",
+        "What does the day pass cost?",
+        "Can I pay here in the chat?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "quarrygym",
+    "front_man": "quarrygym_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "quarrygym",
+        "front_man": "quarrygym_assistant",
+        "aliases": [
+          "quarrygym",
+          "quarrygym_assistant"
+        ],
+        "url": "quarrygym"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_facts"
+    ]
+  }
+}

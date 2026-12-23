@@ -1,0 +1,71 @@
+{
+  "brand": "Brightwater Dental Assistant",
+  "networks": [
+    {
+      "name": "brightwater",
+      "front_man": "brightwater_assistant",
+      "hocon": "./brightwater.network.json",
+      "description": "Ask about opening times, products and prices at Brightwater Dental. A test site, not a real business.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "When are you open?",
+        "What does the check-up cost?",
+        "Can I pay here in the chat?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "brightwater",
+    "front_man": "brightwater_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "brightwater",
+        "front_man": "brightwater_assistant",
+        "aliases": [
+          "brightwater",
+          "brightwater_assistant"
+        ],
+        "url": "brightwater"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_facts"
+    ]
+  }
+}

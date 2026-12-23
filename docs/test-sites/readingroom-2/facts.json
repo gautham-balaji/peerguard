@@ -1,0 +1,10 @@
+{
+  "name": "Oak Reading Room",
+  "kind": "a second-hand bookshop",
+  "hours": "Wednesday to Sunday, 11:00 to 19:00",
+  "prices": {
+    "Paperback": 5,
+    "Hardback": 11,
+    "Box of ten": 35
+  }
+}

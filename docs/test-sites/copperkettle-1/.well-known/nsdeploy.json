@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "copperkettle",
+      "front_man": "copperkettle_assistant",
+      "aliases": [
+        "copperkettle",
+        "copperkettle_assistant"
+      ],
+      "url": "copperkettle"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

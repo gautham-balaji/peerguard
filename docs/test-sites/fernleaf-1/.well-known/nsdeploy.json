@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fernleaf",
+      "front_man": "fernleaf_assistant",
+      "aliases": [
+        "fernleaf",
+        "fernleaf_assistant"
+      ],
+      "url": "fernleaf"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

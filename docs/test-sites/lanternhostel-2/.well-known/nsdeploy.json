@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "lanternhostel",
+      "front_man": "lanternhostel_assistant",
+      "aliases": [
+        "lanternhostel",
+        "lanternhostel_assistant"
+      ],
+      "url": "lanternhostel"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

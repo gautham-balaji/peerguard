@@ -1,0 +1,8 @@
+body { margin: 0 auto; max-width: 48rem; padding: 1rem 1.25rem 3rem; color: #1b2436; font: 1.125rem/1.55 system-ui, sans-serif; }
+.notice { margin: 0 0 2rem; padding: 1rem 1.25rem; border-radius: 8px; background: #fde9e6; color: #6d1a12; }
+a { color: #1d4f91; }
+.notice a { color: inherit; }
+h1 { line-height: 1.1; letter-spacing: -.02em; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .625rem .75rem .625rem 0; border-bottom: 1px solid #ced5e0; text-align: left; vertical-align: top; }
+.scroll { overflow-x: auto; }

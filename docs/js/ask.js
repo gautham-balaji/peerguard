@@ -14,14 +14,14 @@ function within(promise, ms, message) {
 }
 
 /**
- * Ask one checker.
+ * Run one checker's shared check and return its answer unread.
  *
  * @param {object} checker An entry of CHECKERS.
  * @param {{network: string, folder: string}} site What findNetwork() returned.
- * @returns {Promise<object>} The reading from readAnswer(). A checker that cannot answer
- *   gives the stance "failed" and a note that says why. This never throws.
+ * @returns {Promise<unknown>} The checker's own answer.
+ * @throws {Error} When it cannot be reached, changed its check, or takes too long.
  */
-export async function askChecker(checker, site) {
+export async function fetchAnswer(checker, site) {
   let client;
   try {
     // The bridge client needs a browser, so load it only when it is used.
@@ -42,11 +42,25 @@ export async function askChecker(checker, site) {
       slyData: {},
     }), ANSWER_MS, "It took longer than a minute, so we stopped waiting.");
     if (JSON.stringify(answer ?? null).length > MAX_ANSWER) throw new Error("Its answer was too large to read.");
-    return readAnswer(checker, answer);
+    return answer;
+  } finally {
+    client?.dispose();
+  }
+}
+
+/**
+ * Ask one checker and read its answer.
+ *
+ * @param {object} checker An entry of CHECKERS.
+ * @param {{network: string, folder: string}} site What findNetwork() returned.
+ * @returns {Promise<object>} The reading from readAnswer(). A checker that cannot answer
+ *   gives the stance "failed" and a note that says why. This never throws.
+ */
+export async function askChecker(checker, site) {
+  try {
+    return readAnswer(checker, await fetchAnswer(checker, site));
   } catch (error) {
     const reason = error instanceof TypeError ? "We could not reach it." : tidy(error?.message, 200) || "It did not answer.";
     return { stance: "failed", said: "", note: reason, points: [], report: "" };
-  } finally {
-    client?.dispose();
   }
 }

@@ -1,0 +1,10 @@
+{
+  "name": "Maple Repair Shop",
+  "kind": "a repair shop for household things",
+  "hours": "Thursday to Saturday, 10:00 to 16:00",
+  "prices": {
+    "Lamp repair": 20,
+    "Toaster repair": 25,
+    "Zip repair": 8
+  }
+}
