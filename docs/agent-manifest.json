@@ -1,0 +1,78 @@
+{
+  "brand": "PeerGuard",
+  "networks": [
+    {
+      "name": "peerguard",
+      "front_man": "second_opinion_desk",
+      "hocon": "./peerguard.network.json",
+      "description": "Get a second opinion on an agent site before your agent trusts it.",
+      "tags": [
+        "agentified-website",
+        "security",
+        "trust"
+      ],
+      "sample_queries": [
+        "Which checkers do you ask, and what does each one look at?",
+        "Check https://ahmed-za55.github.io/agentguard/demos/trap-agent/quickdeal_shop for me.",
+        "Why do the checkers disagree about this site?",
+        "Can you promise me that a site is safe?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "PeerGuard's agents call no partner sites. The page asks the checkers itself, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "peerguard",
+    "front_man": "second_opinion_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4f91"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "peerguard",
+        "front_man": "second_opinion_desk",
+        "aliases": [
+          "peerguard",
+          "second_opinion_desk"
+        ],
+        "url": "peerguard"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "ask_checkers"
+    ]
+  }
+}

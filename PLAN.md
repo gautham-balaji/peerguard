@@ -8,7 +8,7 @@
 
 ## Dec 25 to 26: live page
 - [ ] Public GitHub repo and GitHub Pages
-- [ ] Bare page that passes `conformance/check_site.mjs`
+- [x] Bare page that passes `conformance/check_site.mjs`
 
 ## Dec 27 to 31: measure
 - [ ] Our own rules: hidden text, injection phrases, open policy, look-alike names
@@ -18,9 +18,9 @@
 - [ ] Write down what each checker claims to check, and judge it only on that
 
 ## Jan 1 to 4: main screen
-- [ ] Consent card that names each checker
-- [ ] Side-by-side answers, disagreements first
-- [ ] Assistant that explains the result
+- [x] Consent card that names each checker
+- [x] Side-by-side answers, most serious first
+- [ ] Assistant that explains the result (built; not yet tried with a real model)
 
 ## Jan 5 to 7: connect
 - [ ] Shared read for other sites (saved results and our own check only)

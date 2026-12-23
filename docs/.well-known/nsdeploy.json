@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "peerguard",
+      "front_man": "second_opinion_desk",
+      "aliases": [
+        "peerguard",
+        "second_opinion_desk"
+      ],
+      "url": "peerguard"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

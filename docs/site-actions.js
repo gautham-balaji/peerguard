@@ -1,0 +1,44 @@
+// Registers what this page lets its assistant do. agent-manifest.json names this module.
+// Both actions use the same desk as the form, so the assistant cannot skip a rule.
+import { CHECKERS } from "./js/checkers.js";
+import { desk } from "./js/desk.js";
+
+/** The action that contacts other sites. site.js opens the consent card for it. */
+export const ASK_ACTION = "ask_checkers";
+
+/**
+ * Register the page's actions with the runtime.
+ *
+ * @param {{register: Function}} actions The runtime's registry.
+ */
+export function registerActions(actions) {
+  actions.register({
+    name: "get_desk_state",
+    description: "Read which checkers PeerGuard can ask, the fixed rules that decide the result, and the latest check on this page with every checker's answer. Call it before answering about a check, the checkers or the rules, and again in each turn that needs it: the visitor can also use the page. Contacts nobody and changes nothing.",
+    effect: "read",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    execute: () => desk.state(),
+  });
+  actions.register({
+    name: ASK_ACTION,
+    description: "Ask the checkers for a second opinion on one agent site, and show the answers on the page. Call it only when the visitor wants a site checked, with the address the visitor gave. The browser first shows the visitor a card that names every site that will be contacted. Returns every answer and the result, or ok false with a reason.",
+    // The address cannot be taken back once other sites have it, so the visitor agrees first.
+    effect: "irreversible",
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      required: ["address"],
+      properties: {
+        address: { type: "string", minLength: 4, maxLength: 400, description: "The agent site's address, exactly as the visitor gave it." },
+        checkers: {
+          type: "array",
+          minItems: 1,
+          maxItems: CHECKERS.length,
+          items: { type: "string", enum: CHECKERS.map((checker) => checker.id) },
+          description: "Only when the visitor named certain checkers. Leave it out to ask them all.",
+        },
+      },
+    },
+    execute: (request) => desk.run(request),
+  });
+}

@@ -1,0 +1,209 @@
+/* Atkinson Hyperlegible is drawn so that look-alike characters (0 and O, 1, l and I) are
+   easy to tell apart. That matters on a page about look-alike addresses. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --hue: 258;
+  --ink: oklch(.25 .035 var(--hue));
+  --soft: oklch(.46 .03 var(--hue));
+  --line: oklch(.88 .015 var(--hue));
+  --tint: oklch(.965 .008 var(--hue));
+  --deep: oklch(.28 .065 var(--hue));
+  --accent: oklch(.43 .12 var(--hue));
+  --accent-dark: oklch(.36 .11 var(--hue));
+  /* "Found nothing" has no green on purpose: it does not mean safe. */
+  --stop: oklch(.47 .17 27);
+  --stop-tint: oklch(.95 .025 27);
+  --ask: oklch(.46 .09 70);
+  --ask-tint: oklch(.96 .035 85);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1.125rem/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+.wrap { max-width: 68rem; margin-inline: auto; padding-inline: 1.25rem; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; letter-spacing: -.015em; margin: 0; }
+h1 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3.5rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; max-width: 18ch; }
+h2 { font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem); font-weight: 700; }
+h3 { font-size: 1.125rem; font-weight: 700; }
+p { margin: 0; max-width: 65ch; text-wrap: pretty; overflow-wrap: break-word; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: var(--accent); text-underline-offset: .15em; }
+.lead { font-size: 1.25rem; line-height: 1.45; }
+.quiet { color: var(--soft); font-size: 1rem; }
+.address { font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace; font-variant-numeric: slashed-zero; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.top :focus-visible { outline-color: #fff; }
+h2:focus-visible { outline: none; }
+
+/* The top: one deep field with the only thing to do on it. */
+.top { background: var(--deep); color: #fff; padding-block: 1rem 3.5rem; }
+.top a { color: #fff; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+.top nav .brand { margin-right: auto; font-size: 1.25rem; font-weight: 700; }
+.top .lead { margin-top: 1rem; max-width: 46ch; color: oklch(.91 .02 var(--hue)); }
+#check-form { margin-top: 2rem; max-width: 48rem; }
+#check-form label { display: block; font-weight: 700; margin-bottom: .5rem; }
+.ask-row { display: flex; gap: .75rem; }
+.ask-row input {
+  flex: 1; min-width: 0; min-height: 56px; padding: 0 1rem;
+  border: 0; border-radius: 8px; background: #fff; color: var(--ink);
+  font: 1.0625rem "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  font-variant-numeric: slashed-zero;
+}
+.ask-row input::placeholder { color: var(--soft); opacity: 1; }
+.ask-row button {
+  min-height: 56px; padding: 0 1.5rem; border: 0; border-radius: 8px;
+  background: oklch(.88 .09 85); color: oklch(.25 .05 var(--hue));
+  font: 700 1.0625rem "Atkinson Hyperlegible Next", sans-serif; white-space: nowrap; cursor: pointer;
+}
+.ask-row button:hover { background: oklch(.92 .08 85); }
+.ask-row button:disabled { background: oklch(.75 .02 var(--hue)); cursor: progress; }
+#form-note { margin-top: .75rem; font-size: 1rem; color: oklch(.88 .025 var(--hue)); }
+#form-problem { margin-top: .75rem; padding: .75rem 1rem; border-radius: 8px; background: var(--stop-tint); color: oklch(.36 .14 27); font-weight: 600; }
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: 1.75rem; }
+.examples p { flex-basis: 100%; max-width: none; font-size: 1rem; color: oklch(.88 .025 var(--hue)); }
+.examples button {
+  min-height: 44px; padding: 0 1rem; border: 1px solid oklch(.62 .05 var(--hue)); border-radius: 8px;
+  background: transparent; color: #fff; font: 1rem "Atkinson Hyperlegible Next", sans-serif; cursor: pointer;
+}
+.examples button:hover { background: oklch(.36 .07 var(--hue)); }
+
+main > section { padding-block: 3.5rem; border-top: 1px solid var(--line); scroll-margin-top: 0; }
+main > section:first-child, main > section[hidden] + section { border-top: 0; }
+main > section > h2 + p { margin-top: .75rem; }
+
+/* The result: the verdict leads, then who stands where, then their own words. */
+.target { color: var(--soft); font-size: 1rem; margin-bottom: .75rem; max-width: none; }
+#result-title { font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem); letter-spacing: -.035em; line-height: 1; }
+#result[data-result="stop"] #result-title { color: var(--stop); }
+#result[data-result="ask"] #result-title { color: var(--ask); }
+#result-why { margin-top: 1rem !important; max-width: 60ch; }
+#stand { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 2.25rem; border-radius: 10px; overflow: hidden; }
+.side { padding: 1.25rem; background: var(--tint); min-height: 11rem; }
+.side.stop { background: var(--stop-tint); }
+.side.ask { background: var(--ask-tint); }
+.side.stop h3 { color: var(--stop); }
+.side.ask h3 { color: var(--ask); }
+.side ul { margin-top: .75rem; }
+.side li { font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
+.side p { margin-top: .75rem; }
+#answers { margin-top: 1rem; }
+.answer { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: .5rem 2rem; padding-block: 1.75rem; border-bottom: 1px solid var(--line); }
+.answer h3 { font-size: 1.25rem; }
+.answer .stance { font-size: 1rem; color: var(--soft); margin-top: .25rem; }
+.answer.stop .stance { color: var(--stop); font-weight: 700; }
+.answer.ask .stance { color: var(--ask); font-weight: 700; }
+.answer.waiting { color: var(--soft); }
+.answer .scope { margin-top: .5rem; }
+.said { font-size: 1.25rem; font-weight: 700; }
+.points { margin-block: 1rem; display: grid; gap: .875rem; }
+.points .level { color: var(--soft); font-size: 1rem; margin-left: .5rem; }
+.answer a { display: inline-flex; align-items: center; min-height: 44px; }
+#result-time { margin-top: 1.25rem; }
+
+#checker-list, #rule-list { margin-top: 1.5rem; }
+#checker-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 2rem; align-items: center; border-bottom: 1px solid var(--line); }
+#checker-list label { display: flex; gap: 1rem; align-items: center; padding-block: 1rem; min-height: 44px; cursor: pointer; }
+#checker-list label span { display: grid; }
+#checker-list label:hover strong { text-decoration: underline; }
+#checker-list input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--accent); }
+#checker-list a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+#rule-list { counter-reset: rule; }
+#rule-list li { counter-increment: rule; display: grid; grid-template-columns: 2rem 13rem minmax(0, 1fr); padding-block: .875rem; border-bottom: 1px solid var(--line); }
+#rule-list li::before { content: counter(rule); font-weight: 700; color: var(--soft); }
+#rules h3 { margin-top: 2.5rem; font-size: 1.25rem; }
+#rules h3 ~ p { margin-top: .75rem; }
+
+footer { background: var(--tint); padding-block: 2.5rem; font-size: 1rem; }
+footer p + p { margin-top: .75rem; }
+
+/* The consent card. */
+.consent {
+  width: min(36rem, calc(100% - 2rem)); max-height: 90dvh; overflow: auto; padding: 1.75rem;
+  border: 0; border-radius: 12px; color: var(--ink);
+  box-shadow: 0 1px 3px oklch(.2 .06 var(--hue) / .3), 0 24px 60px oklch(.2 .06 var(--hue) / .35);
+}
+.consent::backdrop { background: oklch(.2 .05 var(--hue) / .6); }
+.consent h2 { font-size: 1.625rem; }
+.consent h3 { margin-top: 1.25rem; }
+.consent li { padding-block: .375rem; font-size: 1rem; line-height: 1.4; }
+.consent li strong { margin-right: .5rem; }
+.consent li .address { color: var(--soft); }
+.consent li .quiet { display: block; }
+.consent > p { margin-top: 1rem; font-size: 1rem; }
+.consent .sent { margin-top: .5rem; padding: .625rem .75rem; border-radius: 6px; background: var(--tint); max-width: none; }
+/* The two choices stay in view when the list is long. */
+.buttons { display: flex; flex-wrap: wrap; gap: .75rem; position: sticky; bottom: -1.75rem; margin: .5rem -1.75rem -1.75rem; padding: 1rem 1.75rem 1.5rem; background: #fff; border-top: 1px solid var(--line); }
+.buttons button { min-height: 48px; padding: 0 1.25rem; border-radius: 8px; font: 700 1.0625rem "Atkinson Hyperlegible Next", sans-serif; white-space: nowrap; cursor: pointer; }
+.primary { border: 0; background: var(--accent); color: #fff; }
+.primary:hover { background: var(--accent-dark); }
+.secondary { border: 1px solid var(--soft); background: #fff; color: var(--ink); }
+.secondary:hover { background: var(--tint); }
+
+/* The assistant. The runtime reads the --ns variables for its chat and settings. Rules
+   below adapted from the agentify-website template (Apache 2.0). */
+.assistant-note, #assistant-status { margin-top: .75rem; }
+#assistant-status { font-weight: 700; }
+#agent-app {
+  --ns-font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #1b2436;
+  --ns-primary: #1d4f91;
+  --ns-accent: #1d4f91;
+  --ns-border: #ced5e0;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f1f4f9;
+  --ns-muted: #525d70;
+  margin-top: 1.25rem;
+}
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 1rem; margin-top: 1rem; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: min(640px, 85svh); }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 1rem; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+#agent-app h3 { letter-spacing: 0; }
+
+@media (max-width: 47rem) {
+  .ask { flex-direction: column; }
+  .ask-row button { width: 100%; }
+  #stand { grid-template-columns: 1fr; }
+  .side { min-height: 0; padding: 1rem 1.25rem; }
+  .answer { grid-template-columns: 1fr; }
+  #checker-list li { grid-template-columns: 1fr; padding-bottom: .5rem; }
+  #checker-list label { padding-bottom: 0; }
+  #checker-list a { margin-left: 2.5rem; justify-self: start; }
+  #rule-list li { grid-template-columns: 2rem minmax(0, 1fr); }
+  #rule-list li span { grid-column: 2; }
+  .assistant-panels { grid-template-columns: 1fr; }
+  .buttons button { flex: 1 1 100%; }
+  main > section { padding-block: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

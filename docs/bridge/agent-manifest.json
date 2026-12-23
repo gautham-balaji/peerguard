@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "peerguard"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

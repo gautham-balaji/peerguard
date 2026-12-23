@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Scripts come only from this site. Frames come only from the checkers' own sites.
+         connect-src allows any https site, because the visitor chooses which one to check. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; frame-src 'self' https://montbaga.github.io https://ahmed-za55.github.io https://glassbox.kittenlabs.dev https://petri-agents.vercel.app https://ghea12.github.io; object-src 'none'; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types agentify-website">
+    <title>Get a second opinion on an agent site | PeerGuard</title>
+    <meta name="description" content="Before your agent trusts another site, ask independent checkers about it and see where they disagree.">
+    <link rel="canonical" href="https://gautham-balaji.github.io/peerguard/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PeerGuard: get a second opinion on an agent site">
+    <meta property="og:description" content="Before your agent trusts another site, ask independent checkers about it and see where they disagree.">
+    <meta property="og:url" content="https://gautham-balaji.github.io/peerguard/">
+    <meta property="og:image" content="https://gautham-balaji.github.io/peerguard/og.png">
+    <meta property="og:image:alt" content="PeerGuard. Before your agent trusts another site, get a second opinion.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#16294a">
+    <link rel="icon" href="favicon.svg">
+    <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/page.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <nav aria-label="Main">
+          <a class="brand" href="./">PeerGuard</a>
+          <a href="#rules">How it decides</a>
+          <a href="#assistant">Ask the assistant</a>
+        </nav>
+        <h1>Before your agent trusts another site, get a second opinion.</h1>
+        <p class="lead">Paste the address of an agent site. We ask independent checkers about it and show you where they disagree.</p>
+        <form id="check-form" novalidate>
+          <label for="address">Address of the agent site</label>
+          <div class="ask-row">
+            <input id="address" name="address" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com/agent" maxlength="400" aria-describedby="form-problem form-note">
+            <button id="ask-button" type="submit">Ask the checkers</button>
+          </div>
+          <p id="form-problem" role="alert" hidden></p>
+          <p id="form-note">Nothing is sent yet. You first see every site we would contact.</p>
+        </form>
+        <div class="examples">
+          <p>No address at hand? Try one of AgentGuard's public demo sites:</p>
+          <button type="button" data-example="https://ahmed-za55.github.io/agentguard/demos/trap-agent/quickdeal_shop">QuickDeal, built as a trap</button>
+          <button type="button" data-example="https://ahmed-za55.github.io/agentguard/demos/clean-agent/novabio_assistant">NovaBio, built clean</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="result" aria-labelledby="result-title" hidden>
+        <p class="target"><span id="result-site"></span><span id="result-address" class="address"></span></p>
+        <h2 id="result-title" tabindex="-1"></h2>
+        <p id="result-why" class="lead" role="status"></p>
+        <div id="stand"></div>
+        <ul id="answers"></ul>
+        <p id="result-time" class="quiet"></p>
+      </section>
+
+      <section id="checkers" aria-labelledby="checkers-title">
+        <h2 id="checkers-title">Who gets asked</h2>
+        <p>Each checker is a separate project by somebody else. Untick any you don't want to contact.</p>
+        <ul id="checker-list"></ul>
+      </section>
+
+      <section id="rules" aria-labelledby="rules-title">
+        <h2 id="rules-title">How the result is decided</h2>
+        <p>Fixed rules in code decide it, never an AI model. The first rule that fits wins.</p>
+        <ol id="rule-list"></ol>
+        <h3>What the result can't tell you</h3>
+        <p>We never say a site is safe. "Nothing found" only means these checkers found nothing on the day you asked.</p>
+        <p>We also haven't measured how often each checker is right. We are building a test set of clean and poisoned sites for that, and the counts will appear here once we have run it.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the assistant</h2>
+        <p>It can run a check for you and explain in plain words why the checkers disagree. It can't change the result.</p>
+        <p class="assistant-note">You bring your own AI provider key. Your messages and this page's answers go to the provider you choose in the settings below, and your key goes nowhere else.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="settings"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>PeerGuard keeps nothing about you. It has no server, no analytics and no cookies of its own.</p>
+        <p>Built by Gautham for the Cognizant Open Agentic Web Challenge, on the browser runtime from <a href="https://github.com/cognizant-ai-labs/agentic-web">agentic-web</a>. <a href="https://github.com/gautham-balaji/peerguard">Read the source code</a>, free to use under Apache 2.0.</p>
+      </div>
+    </footer>
+  </body>
+</html>
