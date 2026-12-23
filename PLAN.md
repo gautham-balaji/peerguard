@@ -7,7 +7,7 @@
 - [x] Go if at least four answer: GO
 
 ## Dec 25 to 26: live page
-- [ ] Public GitHub repo and GitHub Pages
+- [x] Public GitHub repo and GitHub Pages
 - [x] Bare page that passes `conformance/check_site.mjs`
 
 ## Dec 27 to 31: measure

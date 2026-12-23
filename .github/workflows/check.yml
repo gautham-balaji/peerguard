@@ -1,0 +1,40 @@
+# Runs our tests on every push, and the challenge's official check on the live page after
+# each GitHub Pages deploy. The check uses a scripted model, so it needs no key.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+  live-page:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          # The version we tested against on Dec 24, 2026. Update it before submitting.
+          ref: 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node conformance/check_site.mjs https://gautham-balaji.github.io/peerguard/ --scripted-only
