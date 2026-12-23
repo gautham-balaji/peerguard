@@ -201,6 +201,9 @@ footer p + p { margin-top: .75rem; }
   #rule-list li { grid-template-columns: 2rem minmax(0, 1fr); }
   #rule-list li span { grid-column: 2; }
   .assistant-panels { grid-template-columns: 1fr; }
+  .consent { padding-inline: 1.25rem; }
+  .consent li .address { display: block; }
+  .buttons { margin-inline: -1.25rem; padding-inline: 1.25rem; }
   .buttons button { flex: 1 1 100%; }
   main > section { padding-block: 2.5rem; }
 }
