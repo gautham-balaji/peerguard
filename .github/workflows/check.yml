@@ -38,3 +38,5 @@ jobs:
         with:
           node-version: 22
       - run: node conformance/check_site.mjs https://gautham-balaji.github.io/peerguard/ --scripted-only
+      - run: node conformance/check_site.mjs https://gautham-balaji.github.io/peerguard/demo/ --scripted-only
+        if: always()

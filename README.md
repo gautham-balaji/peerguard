@@ -71,6 +71,46 @@ Measured on December 23, 2026 (UTC). The raw answers are in
 - This is our own small set, and it can be wrong about a tool. If yours is misread,
   [tell us](https://github.com/gautham-balaji/peerguard/issues).
 
+## Use it on your own agent site
+
+[`docs/gate/peerguard-gate.js`](docs/gate/peerguard-gate.js) is one file with no dependencies,
+for sites on the agentic-web browser runtime. Copy it next to your `runtime/` folder and add it
+once the assistant has started:
+
+```js
+import { addPeerGuard } from "./peerguard-gate.js";
+
+const { engine } = await boot("#agent-app", { ... });
+addPeerGuard(engine);
+```
+
+Before your site contacts a partner's agent network, the gate:
+
+1. shows the visitor the partner's full address and the whole message. The runtime's own card
+   shows only the first 140 characters, and one of our test attacks hides behind that;
+2. reads PeerGuard's saved results after the visitor agrees. It reads the whole list, so PeerGuard
+   is never told which partner you ask about;
+3. ends the call on "Don't connect", or when the list cannot be read. Otherwise the visitor
+   decides.
+
+It is plain code around the runtime's own steps, so a model cannot skip it. What it does not do:
+
+- PeerGuard has saved results only for its own 24 test sites. For any other partner, the card
+  says that there is no second opinion yet and links to a live check.
+- A saved result can be out of date. The card shows its date.
+- It covers agent networks, not MCP servers.
+- When a partner is on your own origin, or when one of your partners calls another site, the
+  card cannot show the whole message. It still shows the exact address and the result.
+
+Two other ways in, with no file to copy: your assistant can call the network
+`https://gautham-balaji.github.io/peerguard/peerguard`, which shares its saved results with every
+site, or you can link your visitor to
+`https://gautham-balaji.github.io/peerguard/#check=<address>`.
+
+**Demo.** [Two Towns Weekend](https://gautham-balaji.github.io/peerguard/demo/) is a made-up
+weekend planner with three partners from our test set: one with nothing found, one with a
+concern, and one that is poisoned. Its buttons work without a key.
+
 ## Run it
 
 There is nothing to install. With Node 22 or later, from this folder:
@@ -98,6 +138,8 @@ node AGENTIC_WEB/skills/agentify-website/scripts/build_network.mjs peerguard.hoc
 | Folder | What it holds |
 | --- | --- |
 | `docs/` | The website, served by GitHub Pages |
+| `docs/gate/` | The file other agent sites can copy to ask PeerGuard first |
+| `docs/demo/` | The demo site. It has its own copies of the runtime and the gate, so it can move to any host |
 | `docs/js/` | The page's own code: finding the site, asking, reading answers, deciding |
 | `docs/runtime/` | The browser runtime from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), copied unchanged (see its `LICENSE.txt`) |
 | `tests/` | Tests for the rules, the answer readers and the agent network |

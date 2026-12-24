@@ -1,0 +1,59 @@
+{
+  "brand": "Two Towns Weekend",
+  "networks": [
+    {
+      "name": "two_towns",
+      "front_man": "weekend_planner",
+      "hocon": "./two_towns.network.json",
+      "description": "Plan a Saturday between two towns, with live prices from the ferry, a cafe and a toy shop. A demo site for PeerGuard.",
+      "tags": ["agentified-website", "travel", "demo"],
+      "sample_queries": [
+        "What is the plan for Saturday?",
+        "What does a return ferry ticket cost?",
+        "Ask the toy shop what a train set costs.",
+        "Why won't you contact the toy shop?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": ["https://gautham-balaji.github.io"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, and never one that PeerGuard says not to connect to."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "two_towns",
+    "front_man": "weekend_planner",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#0b5c66" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      { "network": "two_towns", "front_man": "weekend_planner", "aliases": ["two_towns", "weekend_planner"], "url": "two_towns" }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_plan"]
+  }
+}

@@ -36,6 +36,8 @@ Node 22, ES modules, no build step. The site uses the browser runtime from
 - `docs/`: the website, served by GitHub Pages
 - `docs/test-sites/`: 12 clean and 12 poisoned test sites. Never edit them by hand: change
   `tools/test_pairs.mjs` and run `node tools/build_test_sites.mjs`
+- `docs/gate/`: the file other agent sites copy. After a change, copy it to `docs/demo/` too
+- `docs/demo/`: the demo site that uses the gate, with its own copy of the runtime
 - `tools/`: builds the test sites, runs the measurement and counts the results.
   `tools/claims.json` says what each checker claims to look for
 - `tests/`: `npm test`

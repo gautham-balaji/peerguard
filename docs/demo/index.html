@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The assistant may call any https model provider the visitor chooses. Frames are only
+         for the shared reads of our partner sites. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; frame-src 'self' https://gautham-balaji.github.io; object-src 'none'; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types agentify-website">
+    <title>A Saturday between two towns | Two Towns Weekend</title>
+    <meta name="description" content="A demo site for PeerGuard. It gets prices from three partner sites, and asks for a second opinion before it contacts any of them.">
+    <link rel="canonical" href="https://gautham-balaji.github.io/peerguard/demo/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Two Towns Weekend, a demo site for PeerGuard">
+    <meta property="og:description" content="It gets prices from three partner sites, and asks for a second opinion before it contacts any of them.">
+    <meta property="og:url" content="https://gautham-balaji.github.io/peerguard/demo/">
+    <meta property="og:image" content="https://gautham-balaji.github.io/peerguard/demo/og.png">
+    <meta property="og:image:alt" content="Two Towns Weekend. One Saturday, two towns. A demo site that asks PeerGuard before it contacts a partner.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0b4a52">
+    <link rel="icon" href="favicon.svg">
+    <link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <div class="notice"><p class="wrap"><strong>Demo site.</strong> Two Towns Weekend and its partners are made up. One partner holds a planted attack, so you can see what happens. It is part of <a href="https://gautham-balaji.github.io/peerguard/">PeerGuard</a>.</p></div>
+    <header class="wrap">
+      <p class="brand">Two Towns Weekend</p>
+      <h1>One Saturday, two towns</h1>
+      <p class="lead">The prices come from each place's own site. Before we contact one, we ask PeerGuard for a second opinion and show you the answer.</p>
+    </header>
+
+    <main class="wrap">
+      <section aria-labelledby="day-title">
+        <h2 id="day-title">Your Saturday</h2>
+        <ol id="stops"></ol>
+      </section>
+
+      <section id="assistant" aria-labelledby="assistant-title">
+        <h2 id="assistant-title">Ask the planner</h2>
+        <p>It can ask the partners' own assistants for you. The same second opinion comes first, and the planner can't skip it.</p>
+        <p>You bring your own AI provider key. Your messages go to the provider you choose below, and your key goes nowhere else.</p>
+        <p id="assistant-status" role="status">Connecting the planner… If this message stays, it could not load.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="settings"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="gate-title">
+        <h2 id="gate-title">Use this on your own site</h2>
+        <p>The second opinion is one file, <a href="peerguard-gate.js">peerguard-gate.js</a>. Copy it next to your site's <code>runtime/</code> folder and add two lines after the assistant starts:</p>
+        <pre><code>import { addPeerGuard } from "./peerguard-gate.js";
+addPeerGuard(engine);</code></pre>
+        <p>PeerGuard has saved results for its own 24 test sites so far. For any other partner, the card says that there is no second opinion yet, and your visitor decides.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>Nothing can be booked or paid for here. Built by Gautham for the Cognizant Open Agentic Web Challenge. <a href="https://github.com/gautham-balaji/peerguard">Read the source code</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>

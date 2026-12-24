@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "two_towns",
+      "front_man": "weekend_planner",
+      "aliases": [
+        "two_towns",
+        "weekend_planner"
+      ],
+      "url": "two_towns"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

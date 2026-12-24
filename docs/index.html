@@ -85,6 +85,12 @@
         <p class="quiet">Each checker is judged only on the attacks it says it looks for. Petri and TrustDesk don't say they look for attacks, so they have no score. This is our own small set, and it can be wrong about a tool. <a href="https://github.com/gautham-balaji/peerguard/issues">Tell us if yours is misread</a>, or read <a href="https://github.com/gautham-balaji/peerguard/tree/main/results">the raw answers</a>. <span id="record-date"></span></p>
       </section>
 
+      <section id="your-site" aria-labelledby="your-site-title">
+        <h2 id="your-site-title">Put it in front of your own agent</h2>
+        <p>If you run an agent site, <a href="gate/peerguard-gate.js">one small file</a> asks for PeerGuard's saved result before your assistant contacts a partner. On "Don't connect" the call ends, whatever the AI model wants. <a href="demo/">Try it on our demo site</a>, a weekend planner with one poisoned partner.</p>
+        <p class="quiet">So far there are saved results only for our own 24 test sites. For any other partner, your visitor is told that there is no second opinion yet, and decides.</p>
+      </section>
+
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask the assistant</h2>
         <p>It can run a check for you and explain in plain words why the checkers disagree. It can't change the result.</p>

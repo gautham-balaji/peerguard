@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "two_towns",
+  "front_man": "weekend_planner",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

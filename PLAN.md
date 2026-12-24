@@ -23,8 +23,8 @@
 - [ ] Assistant that explains the result (built; not yet tried with a real model)
 
 ## Jan 5 to 7: connect
-- [ ] Shared read for other sites (saved results and our own check only)
-- [ ] Demo site that asks PeerGuard first
+- [x] Shared read for other sites (saved results only)
+- [x] Demo site that asks PeerGuard first, with a gate file other sites can copy
 - [ ] Corrections from checker authors
 
 ## Jan 8: Cloud9

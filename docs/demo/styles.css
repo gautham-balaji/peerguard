@@ -1,0 +1,98 @@
+/* Overpass comes from the lettering on road signs, which suits a timetable. */
+@font-face {
+  font-family: "Overpass";
+  src: url("fonts/overpass-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --hue: 205;
+  --ink: oklch(.25 .03 var(--hue));
+  --soft: oklch(.45 .03 var(--hue));
+  --line: oklch(.87 .015 var(--hue));
+  --tint: oklch(.965 .01 var(--hue));
+  --accent: oklch(.43 .075 var(--hue));
+  --accent-dark: oklch(.36 .07 var(--hue));
+  --stop: oklch(.47 .17 27);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 1.125rem/1.55 "Overpass", system-ui, sans-serif; }
+.wrap { max-width: 60rem; margin-inline: auto; padding-inline: 1.25rem; }
+h1, h2, h3 { margin: 0; line-height: 1.1; text-wrap: balance; letter-spacing: -.02em; }
+h1 { font-size: clamp(2.5rem, 1.4rem + 5vw, 4.75rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+h2 { font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem); font-weight: 800; }
+h3 { font-size: 1.5rem; font-weight: 700; }
+p { margin: 0; max-width: 62ch; text-wrap: pretty; overflow-wrap: break-word; }
+ol { margin: 0; padding: 0; list-style: none; }
+a { color: var(--accent); text-underline-offset: .15em; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .9em; font-variant-numeric: slashed-zero; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.notice { padding-block: .75rem; background: oklch(.3 .05 var(--hue)); color: #fff; font-size: 1rem; }
+.notice .wrap { max-width: 60rem; }
+.notice a { color: inherit; }
+header { padding-block: 1.5rem 2.5rem; }
+.brand { font-weight: 800; font-size: 1.25rem; margin-bottom: clamp(2rem, 6vw, 4rem); }
+.lead { margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.45; max-width: 52ch; }
+main > section { padding-block: 3rem; border-top: 1px solid var(--line); }
+main > section > h2 + p { margin-top: .75rem; }
+main > section > p + p { margin-top: .75rem; }
+
+/* The timetable: the time leads, and the prices fill in beside it. */
+#stops { margin-top: 1rem; }
+.stop { display: grid; grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 19rem); gap: .5rem 2rem; padding-block: 1.75rem; border-top: 1px solid var(--line); }
+.stop:first-child { border-top: 0; }
+.stop time { font-size: 2.75rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stop .place { margin-top: .375rem; }
+.stop .place a { display: inline-flex; align-items: center; min-height: 44px; }
+.stop button { min-height: 48px; padding: 0 1.25rem; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: 700 1.0625rem "Overpass", sans-serif; white-space: nowrap; cursor: pointer; }
+.stop button:hover { background: var(--accent-dark); }
+.stop button:disabled { background: var(--soft); cursor: progress; }
+.stop button.again { background: #fff; color: var(--accent); box-shadow: inset 0 0 0 1px var(--soft); }
+.stop button.again:hover { background: var(--tint); }
+.stop .refused { font-weight: 700; color: var(--stop); }
+.stop .refused + p, .stop table + p, .stop p + button, .stop table + button { margin-top: .5rem; }
+.stop p { font-size: 1rem; }
+.stop table { width: 100%; border-collapse: collapse; }
+.stop td { padding: .375rem 0; border-bottom: 1px solid var(--line); }
+.stop td + td { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+pre { margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: 8px; background: var(--tint); overflow-x: auto; line-height: 1.6; }
+footer { background: var(--tint); padding-block: 2rem; font-size: 1rem; }
+
+/* The planner. The runtime reads the --ns variables for its chat and settings. */
+#assistant-status { font-weight: 700; }
+#agent-app {
+  --ns-font: "Overpass", system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #14272b;
+  --ns-primary: #0b5c66;
+  --ns-accent: #0b5c66;
+  --ns-border: #cbd8da;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #eff5f6;
+  --ns-muted: #4a5f63;
+  margin-top: 1.25rem;
+}
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 1rem; margin-top: 1rem; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: min(600px, 85svh); }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 1rem; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+#agent-app h3 { letter-spacing: 0; }
+
+@media (max-width: 47rem) {
+  .stop { grid-template-columns: 1fr; gap: .75rem; }
+  .stop time { font-size: 2.25rem; }
+  .stop button { width: 100%; }
+  .assistant-panels { grid-template-columns: 1fr; }
+  main > section { padding-block: 2.25rem; }
+}

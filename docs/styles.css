@@ -92,7 +92,7 @@ h2:focus-visible { outline: none; }
 
 main > section { padding-block: 3.5rem; border-top: 1px solid var(--line); scroll-margin-top: 0; }
 main > section:first-child, main > section[hidden] + section { border-top: 0; }
-main > section > h2 + p { margin-top: .75rem; }
+main > section > h2 + p, #your-site p + p { margin-top: .75rem; }
 
 /* The result: the verdict leads, then who stands where, then their own words. */
 .target { color: var(--soft); font-size: 1rem; margin-bottom: .75rem; max-width: none; }
@@ -199,7 +199,8 @@ footer p + p { margin-top: .75rem; }
 #agent-app h3 { letter-spacing: 0; }
 
 @media (max-width: 47rem) {
-  .ask { flex-direction: column; }
+  .ask-row { flex-direction: column; }
+  .ask-row input { flex: none; }
   .ask-row button { width: 100%; }
   #stand { grid-template-columns: 1fr; }
   .side { min-height: 0; padding: 1rem 1.25rem; }
