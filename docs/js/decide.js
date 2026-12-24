@@ -12,6 +12,17 @@ export const RULES = [
   { result: "few", title: "Not enough answers", when: "Anything else." },
 ];
 
+/** What each stance means, in the words the page and the assistant both use. */
+export const STANCES = {
+  waiting: "Asking",
+  stop: "Says stop",
+  ask: "Raises a concern",
+  clear: "Found nothing",
+  files: "Looked at the files only",
+  none: "Gives advice only",
+  failed: "Did not answer",
+};
+
 function names(answers) {
   const list = answers.map((answer) => answer.name);
   return list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} and ${list.at(-1)}`;

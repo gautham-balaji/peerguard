@@ -3,6 +3,9 @@
 // the chat still gets the result, because our rules decide it and not the model.
 import { tidy } from "./text.js";
 
+/** How long the model may stay silent before the page tells the visitor about the form. */
+const SILENT_MS = 20000;
+
 /** Add up how long the model calls of one message took, from the runtime's own trace. */
 function modelTime(events) {
   const calls = events.filter((event) => event.phase === "end" && event.kind === "model_call");
@@ -11,18 +14,27 @@ function modelTime(events) {
 }
 
 /**
- * Give the page's own result when the model fails after a check.
+ * Say so when the model is silent for long, and give the page's own result when it fails
+ * after a check.
  *
  * @param {object} engine The runtime's engine.
  * @param {import("./desk.js").Desk} desk The page's desk.
- * @param {(address: string) => void} offer Puts an address into the page's form. Called when
- *   the model fails before any check, and the message holds an address.
+ * @param {{offer: (address: string) => void, say: (text: string) => void}} page offer puts an
+ *   address into the page's form, and say shows one line above the chat.
+ * @param {number} [silentMs] How long to wait before the line about the form.
  */
-export function addFallback(engine, desk, offer) {
+export function addFallback(engine, desk, { offer, say }, silentMs = SILENT_MS) {
   const { runTurn } = engine;
   engine.runTurn = async function turnWithFallback(text, options) {
     const checkBefore = desk.check;
     const eventsBefore = this.trace.events.length;
+    const address = /https?:\/\/[^\s"'<>)]+/.exec(text)?.[0].replace(/[.,;:!?]+$/, "");
+    const silent = setTimeout(() => {
+      const answered = this.trace.events.slice(eventsBefore).some((event) => event.phase === "end" && event.kind === "model_call");
+      if (answered) return;
+      if (address) offer(address);
+      say(`Your AI model did not answer in the first ${Math.round(silentMs / 1000)} seconds. You can keep waiting${address ? ", or check the address now with the form at the top of the page. The form needs no model." : ", or stop and choose another provider in the settings below."}`);
+    }, silentMs);
     try {
       return await runTurn.call(this, text, options);
     } catch (error) {
@@ -33,6 +45,7 @@ export function addFallback(engine, desk, offer) {
       if (check && check !== checkBefore && check.status === "done") {
         const answer = [
           `**${check.decision.title}.** ${check.decision.why}`,
+          `Checked: ${check.address}`,
           "This is the page's own result, because your AI model did not finish its answer. Each checker's answer is on the page above.",
           `For this message, ${time}. The provider or the runtime said: "${tidy(error?.message, 160)}"`,
         ].join("\n\n");
@@ -40,10 +53,12 @@ export function addFallback(engine, desk, offer) {
         this.history.push({ role: "user", content: text }, { role: "assistant", content: answer });
         return { text: answer, presentation: null };
       }
-      const address = /https?:\/\/[^\s"'<>)]+/.exec(text)?.[0].replace(/[.,;:!?]+$/, "");
       if (!address) throw error;
       offer(address);
       throw new Error(`${error?.message || "The AI model did not answer."} (${time}.) No check ran. The address is now in the form at the top of the page, which works without a model.`);
+    } finally {
+      clearTimeout(silent);
+      say("The assistant is ready.");
     }
   };
 }

@@ -20,7 +20,7 @@
 ## Jan 1 to 4: main screen
 - [x] Consent card that names each checker
 - [x] Side-by-side answers, most serious first
-- [ ] Assistant that explains the result (built; not yet tried with a real model)
+- [x] Assistant that explains the result (first full check with a real model: Groq, December 24)
 
 ## Jan 5 to 7: connect
 - [x] Shared read for other sites (saved results only)

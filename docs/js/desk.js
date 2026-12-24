@@ -3,7 +3,7 @@
 import { checkAddress, findNetwork } from "./address.js";
 import { askChecker } from "./ask.js";
 import { CHECKERS } from "./checkers.js";
-import { decide, RULES } from "./decide.js";
+import { decide, RULES, STANCES } from "./decide.js";
 import { describeRecord } from "./saved.js";
 
 export class Desk {
@@ -106,7 +106,7 @@ export class Desk {
         result: check.decision?.title ?? "",
         why: check.decision?.why ?? "",
         checkersDisagree: check.decision?.split ?? false,
-        answers: check.answers.map(({ name, stance, said, note, points }) => ({ name, stance, said, note, points })),
+        answers: check.answers.map(({ name, stance, said, note, points }) => ({ name, answer: STANCES[stance], said, note, points })),
       },
     };
   }

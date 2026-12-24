@@ -1,7 +1,7 @@
 // Draws the page: the form, the live answers and the result. All the logic is in desk.js.
 import { CHECKERS } from "./checkers.js";
 import { askConsent } from "./consent.js";
-import { RULES } from "./decide.js";
+import { RULES, STANCES } from "./decide.js";
 import { desk } from "./desk.js";
 import { loadRecord } from "./saved.js";
 
@@ -15,21 +15,7 @@ function element(tag, text, className) {
 }
 
 /** The columns of the stand, left to right. */
-const SIDES = [
-  { stance: "stop", label: "Says stop" },
-  { stance: "ask", label: "Raises a concern" },
-  { stance: "clear", label: "Found nothing" },
-];
-
-const STANCES = {
-  waiting: "Asking",
-  stop: "Says stop",
-  ask: "Raises a concern",
-  clear: "Found nothing",
-  files: "Looked at the files only",
-  none: "Gives advice only",
-  failed: "Did not answer",
-};
+const SIDES = ["stop", "ask", "clear"].map((stance) => ({ stance, label: STANCES[stance] }));
 
 /** The order of the detailed answers: the ones that matter most first. */
 const ORDER = ["stop", "ask", "clear", "files", "none", "failed", "waiting"];

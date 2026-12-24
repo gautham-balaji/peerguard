@@ -50,7 +50,10 @@ async function start() {
     });
     const runtimeDialog = engine.onActionConfirm;
     engine.onActionConfirm = (items) => reviewActions(items, runtimeDialog);
-    addFallback(engine, desk, (address) => { document.querySelector("#address").value = address.slice(0, 400); });
+    addFallback(engine, desk, {
+      offer: (address) => { document.querySelector("#address").value = address.slice(0, 400); },
+      say: (text) => { if (status.textContent !== text) status.textContent = text; },
+    });
     if (needsKey(engine)) {
       status.textContent = "The assistant needs your AI provider key. Add it in the model settings below.";
     } else {

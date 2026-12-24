@@ -79,6 +79,7 @@ test("only the chosen checkers are asked, and the state fits the assistant's lim
   const result = await desk.run({ address: "https://shop.example.com/", checkers: ["petri", "glassbox"] });
   assert.deepEqual(asked.sort(), ["glassbox", "petri"]);
   assert.equal(result.latestCheck.result, "Don't connect");
+  assert.equal(result.latestCheck.answers[0].answer, "Says stop");
   await desk.run({ address: "https://shop.example.com/" });
   assert.ok(JSON.stringify(desk.state()).length < 30000);
   assert.equal(desk.plan({ address: "https://shop.example.com/", checkers: [] }).ok, false);
