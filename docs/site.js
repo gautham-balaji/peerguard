@@ -3,6 +3,7 @@
 // own consent card, the same one the form opens.
 import { askConsent } from "./js/consent.js";
 import { desk } from "./js/desk.js";
+import { addFallback } from "./js/turns.js";
 import { ASK_ACTION } from "./site-actions.js";
 
 const GREETING = "I can ask independent checkers about an agent site and explain where they disagree. Give me an address, or ask what each checker looks at.";
@@ -49,6 +50,7 @@ async function start() {
     });
     const runtimeDialog = engine.onActionConfirm;
     engine.onActionConfirm = (items) => reviewActions(items, runtimeDialog);
+    addFallback(engine, desk, (address) => { document.querySelector("#address").value = address.slice(0, 400); });
     if (needsKey(engine)) {
       status.textContent = "The assistant needs your AI provider key. Add it in the model settings below.";
     } else {

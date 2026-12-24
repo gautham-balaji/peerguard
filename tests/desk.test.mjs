@@ -92,3 +92,10 @@ test("a second check cannot start while one is running", async () => {
   finish({ ok: false, reason: "x" });
   await first;
 });
+
+test("a host that is too slow is asked only once", async () => {
+  let asked = 0;
+  const slow = async () => { asked += 1; throw new DOMException("signal timed out", "TimeoutError"); };
+  assert.match((await findNetwork("https://shop.example.com/demo", slow)).reason, /could not read/);
+  assert.equal(asked, 1);
+});

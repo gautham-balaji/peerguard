@@ -2,7 +2,7 @@
 // folder, its manifest or its network address, and different checkers want different forms.
 import { tidy } from "./text.js";
 
-const TIMEOUT_MS = 15000;
+const TIMEOUT_MS = 10000;
 const MAX_BYTES = 1_000_000;
 
 /** Whether PeerGuard itself runs on this computer, where local test sites are allowed. */
@@ -116,6 +116,8 @@ export async function findNetwork(address, fetcher = fetch) {
     } catch (error) {
       // A browser reports a missing CORS header and a dead host the same way.
       blocked ||= error instanceof TypeError || error.name === "TimeoutError";
+      // A host that is too slow for one file is too slow for the next one.
+      if (error.name === "TimeoutError") break;
       continue;
     }
     const names = (Array.isArray(manifest.networks) ? manifest.networks : [])

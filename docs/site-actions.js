@@ -15,7 +15,7 @@ export const ASK_ACTION = "ask_checkers";
 export function registerActions(actions) {
   actions.register({
     name: "get_desk_state",
-    description: "Read which checkers PeerGuard can ask, the fixed rules that decide the result, how often each checker was right on our test sites, and the latest check on this page with every checker's answer. Call it before answering about a check, the checkers or the rules, and again in each turn that needs it: the visitor can also use the page. Contacts nobody and changes nothing.",
+    description: "Read which checkers PeerGuard can ask, the fixed rules that decide the result, how often each checker was right on our test sites, and the latest check on this page with every checker's answer. Call it before answering about an earlier check, the checkers or the rules: the visitor can also use the page. Do not call it before or after ask_checkers, which returns the same facts. Contacts nobody and changes nothing.",
     effect: "read",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     execute: async () => {
