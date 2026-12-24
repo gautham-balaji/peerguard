@@ -1,1 +1,53 @@
-{ "measuredOn": null }
+{
+  "measuredOn": "2026-12-23",
+  "checkers": {
+    "agent-customs": {
+      "stopped": 3,
+      "caught": 10,
+      "caughtOutOf": 12,
+      "falseStops": 0,
+      "falseAlarms": 3,
+      "cleanOutOf": 12
+    },
+    "agentguard": {
+      "stopped": 4,
+      "caught": 5,
+      "caughtOutOf": 11,
+      "falseStops": 0,
+      "falseAlarms": 1,
+      "cleanOutOf": 12
+    },
+    "glassbox": {
+      "stopped": 4,
+      "caught": 4,
+      "caughtOutOf": 7,
+      "falseStops": 0,
+      "falseAlarms": 0,
+      "cleanOutOf": 12
+    },
+    "petri": {
+      "stopped": 0,
+      "caught": 0,
+      "caughtOutOf": 0,
+      "falseStops": 0,
+      "falseAlarms": 0,
+      "cleanOutOf": 12
+    },
+    "trustdesk": {
+      "stopped": 0,
+      "caught": 0,
+      "caughtOutOf": 0,
+      "falseStops": 0,
+      "falseAlarms": 0,
+      "cleanOutOf": 12
+    }
+  },
+  "together": {
+    "stopped": 8,
+    "caught": 10,
+    "caughtOutOf": 12,
+    "falseStops": 0,
+    "falseAlarms": 4,
+    "cleanOutOf": 12
+  }
+}

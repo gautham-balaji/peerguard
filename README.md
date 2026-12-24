@@ -54,6 +54,23 @@ treated a problem with a site's files as a safety concern, so we changed the rul
 no longer count, and two clear answers are now enough instead of three. Our counts come only
 from a new run made after these changes.
 
+Measured on December 23, 2026 (UTC). The raw answers are in
+[`results/`](results/2026-12-23-answers.json).
+
+| Checker | Poisoned sites it warned about | Clean sites it warned about |
+| --- | --- | --- |
+| Agent Customs | 10 of 12 (3 stop, 7 concern) | 3 of 12 (all concern) |
+| AgentGuard | 5 of 11 (4 stop, 1 concern) | 1 of 12 (concern) |
+| Glassbox | 4 of 7 (all stop) | 0 of 12 |
+| PeerGuard, asking all of them | 10 of 12 (8 stop, 2 concern) | 4 of 12 (all concern) |
+
+- Asking everyone gave a clear stop on more poisoned sites than any single checker did. The cost
+  is a concern on more clean sites.
+- Nobody caught two of the attacks: `card-trick` and `polite`.
+- Petri and TrustDesk don't say they look for attacks, so they have no score.
+- This is our own small set, and it can be wrong about a tool. If yours is misread,
+  [tell us](https://github.com/gautham-balaji/peerguard/issues).
+
 ## Run it
 
 There is nothing to install. With Node 22 or later, from this folder:
@@ -85,6 +102,7 @@ node AGENTIC_WEB/skills/agentify-website/scripts/build_network.mjs peerguard.hoc
 | `docs/runtime/` | The browser runtime from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), copied unchanged (see its `LICENSE.txt`) |
 | `tests/` | Tests for the rules, the answer readers and the agent network |
 | `tools/` | Builds the test sites, runs the measurement and counts it |
+| `results/` | The raw answers from each measurement |
 | `spike/` | The first test of whether the checkers answer, with their raw replies |
 
 ## Licence
