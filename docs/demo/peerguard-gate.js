@@ -156,7 +156,8 @@ function showCard({ label, address, message }, { list, read, peerguard }) {
     card.setAttribute("aria-labelledby", title.id);
     const details = element("dl");
     details.append(element("dt", "Partner"), element("dd", label), element("dd", address));
-    if (message !== null) details.append(element("dt", "Message it would get"), element("dd", message || "(empty)"));
+    // The runtime gives no message for a partner on this site's own origin.
+    details.append(element("dt", "Message it would get"), element("dd", message === null ? "It can't be shown for this partner." : message || "(empty)"));
     const body = element("div");
     const buttons = element("div", "", "peerguard-buttons");
     const button = (text, main, press) => {
