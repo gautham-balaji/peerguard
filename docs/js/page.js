@@ -3,6 +3,7 @@ import { CHECKERS } from "./checkers.js";
 import { askConsent } from "./consent.js";
 import { RULES } from "./decide.js";
 import { desk } from "./desk.js";
+import { loadRecord } from "./saved.js";
 
 const find = (selector) => document.querySelector(selector);
 
@@ -166,12 +167,9 @@ function draw(check) {
   find("#answers").replaceChildren(...sorted.map(drawAnswer));
 }
 
-/** Show each checker's measured record. Until there is one, the section stays hidden. */
+/** Show each checker's measured record. If it cannot be read, the section stays hidden. */
 async function showRecord() {
-  const response = await fetch(new URL("../record.json", import.meta.url), { signal: AbortSignal.timeout(10000) });
-  if (!response.ok) return;
-  const record = await response.json();
-  if (!record.measuredOn) return;
+  const record = await loadRecord();
   const row = (name, count, className) => {
     const line = element("tr", "", className);
     const head = element("th", name);
@@ -191,6 +189,19 @@ async function showRecord() {
   );
   find("#record-date").textContent = `Measured on ${new Date(record.measuredOn).toLocaleDateString(undefined, { dateStyle: "long", timeZone: "UTC" })}.`;
   find("#record").hidden = false;
+}
+
+/**
+ * Fill in the address another site sent the visitor with, as in "#check=https://…". It only
+ * fills the field: the visitor still presses the button and agrees on the card.
+ */
+function fillFromLink() {
+  const address = new URLSearchParams(location.hash.slice(1)).get("check");
+  if (!address) return;
+  field.value = address.slice(0, 400);
+  showProblem("");
+  form.scrollIntoView({ block: "center" });
+  field.focus({ preventScroll: true });
 }
 
 async function submit(event) {
@@ -215,6 +226,8 @@ showButton();
 showRecord().catch((error) => console.error("Could not show the record", error));
 desk.onChange(draw);
 form.addEventListener("submit", submit);
+addEventListener("hashchange", fillFromLink);
+fillFromLink();
 field.addEventListener("input", () => showProblem(""));
 for (const example of document.querySelectorAll("[data-example]")) {
   example.addEventListener("click", () => {

@@ -32,9 +32,9 @@ test("the page registers exactly the actions the manifest lists", () => {
   assert.equal(catalog.find((entry) => entry.name === ASK_ACTION).effect, "irreversible");
 });
 
-test("other sites get one read and can never start a check", async () => {
+test("other sites get two reads and can never start a check", async () => {
   const { registry, catalog } = catalogOf(registerShared);
-  assert.deepEqual(catalog.map((entry) => [entry.name, entry.effect, entry.availability]), [["get_desk_state", "read", "bridge"]]);
+  assert.deepEqual(catalog.map((entry) => [entry.name, entry.effect, entry.availability]), [["get_desk_state", "read", "bridge"], ["get_saved_opinion", "read", "bridge"]]);
   const plan = registry.prepare({ kind: "action", action: catalog[0].ref, arguments: {} });
   const [receipt] = await registry.execute(plan, async () => true, "test");
   assert.equal(receipt.status, "succeeded");

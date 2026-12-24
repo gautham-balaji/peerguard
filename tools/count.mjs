@@ -2,6 +2,7 @@
 //
 //   npm run count -- results/2026-12-24-answers.json           shows the counts
 //   npm run count -- results/2026-12-24-answers.json --write   also updates docs/record.json
+//                                                              and docs/opinions.json
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { CHECKERS, readAnswer } from "../docs/js/checkers.js";
@@ -56,8 +57,9 @@ export async function countAll(file) {
   // PeerGuard's own result for each site, from the same rules the page uses.
   const sites = [...new Set(rows.map((row) => row.site))].map((site) => {
     const own = rows.filter((row) => row.site === site);
-    const { result } = decide(own.map(({ checker, stance }) => ({ name: checker, stance })));
-    return { pair: own[0].pair, poisoned: own[0].poisoned, stance: { few: "failed" }[result] ?? result };
+    const answers = own.map(({ checker, reading }) => ({ name: CHECKERS.find(({ id }) => id === checker).name, stance: reading.stance, said: reading.said ?? "" }));
+    const decision = decide(answers);
+    return { site, pair: own[0].pair, poisoned: own[0].poisoned, stance: { few: "failed" }[decision.result] ?? decision.result, decision, answers };
   });
   return { measuredOn, counts, rows, together: countChecker(sites, sites.map((site) => site.pair)), sites };
 }
@@ -79,6 +81,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const brief = ({ stopped, caught, caughtOutOf, falseStops, falseAlarms, cleanOutOf }) => ({ stopped, caught, caughtOutOf, falseStops, falseAlarms, cleanOutOf });
     const record = { measuredOn, checkers: Object.fromEntries(Object.entries(counts).map(([id, count]) => [id, brief(count)])), together: brief(together) };
     await writeFile(new URL("../docs/record.json", import.meta.url), `${JSON.stringify(record, null, 2)}\n`);
-    console.log("\nWrote docs/record.json");
+    // The saved result for each test site, which other sites may ask for. It leaves out which
+    // sites are poisoned: PeerGuard only repeats what the checkers answered.
+    const opinions = Object.fromEntries(await Promise.all(sites.map(async ({ site, decision, answers }) => {
+      const manifest = JSON.parse(await readFile(new URL(`../docs/${site.split("/peerguard/")[1]}/../agent-manifest.json`, import.meta.url), "utf8"));
+      const { result, title, why, split } = decision;
+      return [site, { siteName: manifest.brand, result, title, why, checkersDisagree: split, answers }];
+    })));
+    await writeFile(new URL("../docs/opinions.json", import.meta.url), `${JSON.stringify({ measuredOn, sites: opinions }, null, 2)}\n`);
+    console.log("\nWrote docs/record.json and docs/opinions.json");
   }
 }

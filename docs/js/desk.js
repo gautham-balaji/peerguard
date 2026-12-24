@@ -4,6 +4,7 @@ import { checkAddress, findNetwork } from "./address.js";
 import { askChecker } from "./ask.js";
 import { CHECKERS } from "./checkers.js";
 import { decide, RULES } from "./decide.js";
+import { describeRecord } from "./saved.js";
 
 export class Desk {
   /**
@@ -14,6 +15,8 @@ export class Desk {
     this.ask = ask;
     this.listeners = new Set();
     this.check = null;
+    /** How often each checker was right, once record.json is read. */
+    this.record = null;
   }
 
   /** Call the listener after every change. */
@@ -93,7 +96,7 @@ export class Desk {
     return {
       checkers: CHECKERS.map(({ id, name, home, looksAt }) => ({ id, name, home, looksAt })),
       rules: RULES.map(({ title, when }) => `${title}: ${when}`),
-      checkerAccuracy: "Not measured yet.",
+      checkerRecord: this.record ? describeRecord(this.record) : ["Could not be read just now."],
       latestCheck: check && {
         status: check.status,
         site: check.address,

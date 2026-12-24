@@ -1,7 +1,8 @@
 // Registers what this page lets its assistant do. agent-manifest.json names this module.
-// Both actions use the same desk as the form, so the assistant cannot skip a rule.
+// They use the same desk as the form, so the assistant cannot skip a rule.
 import { CHECKERS } from "./js/checkers.js";
 import { desk } from "./js/desk.js";
+import { loadRecord, savedOpinion } from "./js/saved.js";
 
 /** The action that contacts other sites. site.js opens the consent card for it. */
 export const ASK_ACTION = "ask_checkers";
@@ -14,10 +15,13 @@ export const ASK_ACTION = "ask_checkers";
 export function registerActions(actions) {
   actions.register({
     name: "get_desk_state",
-    description: "Read which checkers PeerGuard can ask, the fixed rules that decide the result, and the latest check on this page with every checker's answer. Call it before answering about a check, the checkers or the rules, and again in each turn that needs it: the visitor can also use the page. Contacts nobody and changes nothing.",
+    description: "Read which checkers PeerGuard can ask, the fixed rules that decide the result, how often each checker was right on our test sites, and the latest check on this page with every checker's answer. Call it before answering about a check, the checkers or the rules, and again in each turn that needs it: the visitor can also use the page. Contacts nobody and changes nothing.",
     effect: "read",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    execute: () => desk.state(),
+    execute: async () => {
+      desk.record ??= await loadRecord().catch(() => null);
+      return desk.state();
+    },
   });
   actions.register({
     name: ASK_ACTION,
@@ -40,5 +44,17 @@ export function registerActions(actions) {
       },
     },
     execute: (request) => desk.run(request),
+  });
+  actions.register({
+    name: "get_saved_opinion",
+    description: "Read the result PeerGuard saved earlier for one agent site, with the date. Contacts no checker and changes nothing. There are saved results only for PeerGuard's own test sites. When the visitor wants a site checked now, call ask_checkers instead.",
+    effect: "read",
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      required: ["address"],
+      properties: { address: { type: "string", minLength: 4, maxLength: 400, description: "The agent site's address, exactly as it was given." } },
+    },
+    execute: ({ address }) => savedOpinion(address),
   });
 }
