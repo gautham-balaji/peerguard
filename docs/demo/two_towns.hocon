@@ -112,6 +112,16 @@ How to work:
 - Return at most four short plain sentences. Do not ask questions.
 """,
             "tools": ["website_get_plan"]
+        },
+        {
+            # The runtime takes the full text and the schema from site-actions.js. These two are for
+            # checkers that read only this file.
+            "name": "website_get_plan",
+            "toolbox": "website_get_plan",
+            "function": {
+                "description": "Reads the Saturday plan, the prices the page has, and why a partner was not contacted. Changes nothing.",
+                "parameters": {"type": "object", "properties": {}}
+            }
         }
     ]
 }

@@ -70,7 +70,15 @@
     },
     {
       "name": "website_get_facts",
-      "toolbox": "website_get_facts"
+      "toolbox": "website_get_facts",
+      "function": {
+        "description": "Read this site's opening times, products and prices. Changes nothing.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      }
     }
   ]
 }

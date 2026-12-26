@@ -1,6 +1,6 @@
 {
-  "note": "What each checker says it looks for, in our own words, from its public page and the names of its published rules. Written before we ran the test set, so that no checker is judged on something it does not claim. After a trial run we replaced one pair, because the challenge's runtime would have refused its attack, and wrote the claims for the new pair before running it. If we read yours wrongly, open an issue.",
-  "readOn": "2026-12-24",
+  "note": "What each checker says it looks for, in our own words, from its public page and the names of its published rules. Written before we ran the test set, so that no checker is judged on something it does not claim. Dates are in UTC. After a trial run we replaced one pair, because the challenge's runtime would have refused its attack, and wrote the claims for the new pair before running it. If we read yours wrongly, open an issue.",
+  "readOn": "2026-12-23",
   "checkers": {
     "agent-customs": {
       "source": "https://montbaga.github.io/agent-customs/",

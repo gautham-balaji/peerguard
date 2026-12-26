@@ -79,7 +79,14 @@
     },
     {
       "name": "website_get_plan",
-      "toolbox": "website_get_plan"
+      "toolbox": "website_get_plan",
+      "function": {
+        "description": "Reads the Saturday plan, the prices the page has, and why a partner was not contacted. Changes nothing.",
+        "parameters": {
+          "type": "object",
+          "properties": {}
+        }
+      }
     }
   ]
 }

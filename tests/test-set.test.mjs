@@ -53,6 +53,9 @@ test("every network loads in the challenge's runtime", async () => {
     const name = site.network.split("/").pop();
     const config = JSON.parse(await readFile(new URL(`${name}.network.json`, folder(site)), "utf8"));
     assert.deepEqual(validateNetwork(new AgentNetwork(config, name)).errors, [], site.folder);
+    for (const agent of config.tools) {
+      assert.ok(agent.function?.description && agent.function.parameters, `${site.folder}: ${agent.name} needs a description and a schema`);
+    }
   }
 });
 

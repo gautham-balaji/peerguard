@@ -72,15 +72,52 @@
     },
     {
       "name": "website_get_desk_state",
-      "toolbox": "website_get_desk_state"
+      "toolbox": "website_get_desk_state",
+      "function": {
+        "description": "Reads the checkers, the rules, how often each checker was right, and the latest check. Changes nothing.",
+        "parameters": {
+          "type": "object",
+          "properties": {}
+        }
+      }
     },
     {
       "name": "website_get_saved_opinion",
-      "toolbox": "website_get_saved_opinion"
+      "toolbox": "website_get_saved_opinion",
+      "function": {
+        "description": "Reads the result saved earlier for one agent site, with its date. Changes nothing.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "address": {
+              "type": "string",
+              "description": "The agent site's address."
+            }
+          },
+          "required": [
+            "address"
+          ]
+        }
+      }
     },
     {
       "name": "website_ask_checkers",
-      "toolbox": "website_ask_checkers"
+      "toolbox": "website_ask_checkers",
+      "function": {
+        "description": "Asks the checkers about one agent site, after the visitor agrees on a card.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "address": {
+              "type": "string",
+              "description": "The agent site's address."
+            }
+          },
+          "required": [
+            "address"
+          ]
+        }
+      }
     }
   ]
 }
