@@ -9,7 +9,8 @@
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\"",
     "measure": "node tools/measure.mjs",
-    "count": "node tools/count.mjs"
+    "count": "node tools/count.mjs",
+    "ask-model": "node tools/ask_model.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^26.3.0"

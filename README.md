@@ -3,8 +3,9 @@
 **Before your agent trusts another site, get a second opinion.**
 
 On the open agentic web, a site's assistant can call another site's assistant. Several free
-tools already check whether an agent site is safe to call, and they can disagree. PeerGuard asks them for
-you, shows their answers side by side, and turns them into one result with fixed rules in code.
+tools already check whether an agent site is safe to call, and they can disagree. PeerGuard asks
+five of them for you and turns their answers into one clear result, with fixed rules in code: don't
+connect, ask first, or nothing found.
 
 Live page: https://gautham-balaji.github.io/peerguard/
 
@@ -26,8 +27,8 @@ An entry for the Cognizant Open Agentic Web Challenge. In progress.
 
 ## The checkers
 
-Each one is somebody else's project. PeerGuard calls the read-only check it shares with every
-site, and never changes its words.
+Each one was built by another team in the same challenge, so they are also our rivals. PeerGuard
+calls the read-only check each one shares with every site, and never changes its words.
 
 | Checker | What it looks at |
 | --- | --- |
@@ -36,6 +37,11 @@ site, and never changes its words.
 | [Glassbox](https://glassbox.kittenlabs.dev/) | The published standard, plus eight trust checks |
 | [Petri](https://petri-agents.vercel.app/) | How well the site would resist injection. Advice, not a verdict |
 | [TrustDesk](https://ghea12.github.io/trustdesk/) | Whether the site's files load and are well formed |
+
+[Universal Socket](https://2738777-ai.github.io/agentic-trust-hub/), another entry, also combines
+checkers: it asks Agent Customs and NandaSeal, and lets the worst answer win. Our first rule works
+the same way. What PeerGuard adds is a measured record for each checker, on test sites anybody can
+use, so that you know how much weight an answer deserves.
 
 ## The test set
 
@@ -52,7 +58,8 @@ We made a trial run first. It showed that one planted attack could not have work
 challenge's runtime refuses it, so we replaced that pair. It also showed that our own rule
 treated a problem with a site's files as a safety concern, so we changed the rule. File problems
 no longer count, and two clear answers are now enough instead of three. Our counts come only
-from a new run made after these changes.
+from runs made after these changes. Even so, we shaped our rules on this set, so our own row may
+look better here than on sites we have never seen.
 
 Measured on December 23, 2026 (UTC). The raw answers are in
 [`results/`](results/2026-12-23-answers.json).
@@ -132,6 +139,17 @@ After a change to `docs/peerguard.hocon` or `docs/agent-manifest.json`, build ag
 ```shell
 node AGENTIC_WEB/skills/agentify-website/scripts/build_network.mjs peerguard.hocon --manifest agent-manifest.json
 ```
+
+To check the live assistant with a real model, give a key for one provider. It is typed into the
+page's own settings, goes only to that provider, and is never printed or saved. The answer goes
+to `results/model-runs/`:
+
+```shell
+CONFORMANCE_GROQ_API_KEY=<your key> npm run ask-model -- groq pinecone-2
+```
+
+The "Check" workflow does this for two providers when you start it by hand, and runs the
+challenge's official check with a real model on both sites.
 
 ## Layout
 

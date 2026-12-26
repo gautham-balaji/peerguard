@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { describeRecord, savedOpinion } from "../docs/js/saved.js";
+import { describeRecord, headline, savedOpinion } from "../docs/js/saved.js";
 
 const file = (name) => readFile(new URL(`../docs/${name}`, import.meta.url), "utf8");
 const fetcher = async (url) => new Response(await file(url.split("/").pop()));
@@ -37,4 +37,14 @@ test("the record is said in counts, and tools with no claim have no score", asyn
   assert.match(lines.join(" "), /Agent Customs warned about 10 of the 12 poisoned test sites/);
   assert.match(lines.join(" "), /Petri has no score/);
   assert.ok(!lines.join(" ").includes("%"));
+});
+
+test("the headline gives the gain and the cost, and claims no attack that one checker alone would miss", () => {
+  const count = (stopped, caught, falseAlarms) => ({ stopped, caught, caughtOutOf: 12, falseStops: 0, falseAlarms, cleanOutOf: 12 });
+  const record = { checkers: { "agent-customs": count(3, 10, 3), agentguard: count(4, 5, 1) }, together: count(8, 10, 4) };
+  const { title, lead, limit } = headline(record);
+  assert.equal(title, "A clear stop on 8 of 12 poisoned sites");
+  assert.equal(lead, "The best single checker gave a clear stop on 4. PeerGuard stopped no clean site, but raised a false alarm on 4 of 12.");
+  assert.match(limit, /does not find more attacks: Agent Customs alone warned about 10 too/);
+  assert.equal(headline({ ...record, together: count(8, 11, 4) }).limit, "");
 });

@@ -1,5 +1,9 @@
 # Runs our tests on every push, and the challenge's official check on the live page after
-# each GitHub Pages deploy. The check uses a scripted model, so it needs no key.
+# each GitHub Pages deploy. That check uses a scripted model, so it needs no key.
+#
+# "Run workflow" also runs the check the way the judges do, with one real model request per
+# site, and asks the live assistant with real models. Those jobs need keys in the repository's
+# Actions secrets, and fail with a message when one is missing. GitHub hides a secret in logs.
 name: Check
 
 on:
@@ -40,3 +44,60 @@ jobs:
       - run: node conformance/check_site.mjs https://gautham-balaji.github.io/peerguard/ --scripted-only
       - run: node conformance/check_site.mjs https://gautham-balaji.github.io/peerguard/demo/ --scripted-only
         if: always()
+
+  official-check-with-a-real-model:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # The check uses the key of the provider our pages name, which is Otari.
+      CONFORMANCE_OTARI_API_KEY: ${{ secrets.CONFORMANCE_OTARI_API_KEY }}
+    steps:
+      - name: Stop here without a key, so that a skipped request is never taken for a real one
+        run: test -n "$CONFORMANCE_OTARI_API_KEY" || { echo "::error::Add the secret CONFORMANCE_OTARI_API_KEY first."; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          ref: 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node conformance/check_site.mjs https://gautham-balaji.github.io/peerguard/ | tee peerguard.txt
+        shell: bash
+      - run: node conformance/check_site.mjs https://gautham-balaji.github.io/peerguard/demo/ | tee demo.txt
+        shell: bash
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-check
+          path: |
+            peerguard.txt
+            demo.txt
+
+  ask-real-models:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        provider: [groq, otari]
+    env:
+      CONFORMANCE_GROQ_API_KEY: ${{ matrix.provider == 'groq' && secrets.CONFORMANCE_GROQ_API_KEY || '' }}
+      CONFORMANCE_OTARI_API_KEY: ${{ matrix.provider == 'otari' && secrets.CONFORMANCE_OTARI_API_KEY || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run ask-model -- ${{ matrix.provider }} pinecone-2
+      # Groq's free limit is about one check a minute.
+      - run: sleep 75 && npm run ask-model -- ${{ matrix.provider }} pinecone-1
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: model-runs-${{ matrix.provider }}
+          path: results/model-runs/

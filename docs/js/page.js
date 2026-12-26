@@ -3,7 +3,7 @@ import { CHECKERS } from "./checkers.js";
 import { askConsent } from "./consent.js";
 import { RULES, STANCES } from "./decide.js";
 import { desk } from "./desk.js";
-import { loadRecord } from "./saved.js";
+import { headline, loadRecord } from "./saved.js";
 
 const find = (selector) => document.querySelector(selector);
 
@@ -160,20 +160,20 @@ async function showRecord() {
     const line = element("tr", "", className);
     const head = element("th", name);
     head.scope = "row";
-    const cell = (warned, outOf, stops) => {
-      const box = element("td", `${warned} of ${outOf}`);
-      if (warned) box.append(element("span", `${stops}\u00a0stop, ${warned - stops}\u00a0concern`));
-      return box;
-    };
-    line.append(head, cell(count.caught, count.caughtOutOf, count.stopped), cell(count.falseAlarms, count.cleanOutOf, count.falseStops));
+    const cells = [[count.stopped, count.caughtOutOf], [count.caught, count.caughtOutOf], [count.falseAlarms, count.cleanOutOf]];
+    line.append(head, ...cells.map(([part, outOf]) => element("td", `${part} of ${outOf}`)));
     return line;
   };
+  const { title, lead, limit } = headline(record);
+  find("#record-title").textContent = title;
+  find("#record-lead").textContent = lead;
+  find("#record-limit").textContent = limit;
   const scored = CHECKERS.filter((checker) => record.checkers[checker.id]?.caughtOutOf);
   find("#record-rows").replaceChildren(
     ...scored.map((checker) => row(checker.name, record.checkers[checker.id])),
     row("PeerGuard, asking all of them", record.together, "together"),
   );
-  find("#record-date").textContent = `Measured on ${new Date(record.measuredOn).toLocaleDateString(undefined, { dateStyle: "long", timeZone: "UTC" })}.`;
+  find("#record-date").textContent = `Measured on ${new Date(record.measuredOn).toLocaleDateString(undefined, { dateStyle: "long", timeZone: "UTC" })} (UTC).`;
   find("#record").hidden = false;
 }
 

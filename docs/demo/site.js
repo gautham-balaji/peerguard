@@ -56,6 +56,7 @@ function drawStop(stop, ask) {
   link.href = new URL("./", stop.network).href;
   place.append(link);
   what.append(element("h3", stop.title), place);
+  if (stop.note) what.append(element("p", stop.note, "note"));
   const side = element("div");
   if (answer.status === "answered") {
     const table = element("table");

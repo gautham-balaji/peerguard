@@ -141,9 +141,8 @@ main > section > h2 + p, #your-site p + p { margin-top: .75rem; }
 #record th, #record td { padding: .875rem 1.5rem .875rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 #record thead th { font-size: 1rem; color: var(--soft); vertical-align: bottom; line-height: 1.25; }
 #record td { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
-#record td span { display: block; font-size: 1rem; font-weight: 400; color: var(--soft); }
 #record .together th, #record .together td { font-weight: 700; border-bottom: 0; }
-#record .quiet { margin-top: 1.25rem; }
+#record .lead + p, #record-limit, #record .quiet { margin-top: 1.25rem; }
 
 footer { background: var(--tint); padding-block: 2.5rem; font-size: 1rem; }
 footer p + p { margin-top: .75rem; }
@@ -211,6 +210,9 @@ footer p + p { margin-top: .75rem; }
   #rule-list li { grid-template-columns: 2rem minmax(0, 1fr); }
   #rule-list li span { grid-column: 2; }
   .assistant-panels { grid-template-columns: 1fr; }
+  #record table { table-layout: fixed; }
+  #record thead th:first-child { width: 31%; }
+  #record th, #record td { padding-right: .5rem; font-size: 1rem; }
   .consent { padding-inline: 1.25rem; }
   .consent li .address { display: block; }
   .buttons { margin-inline: -1.25rem; padding-inline: 1.25rem; }

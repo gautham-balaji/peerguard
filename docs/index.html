@@ -7,11 +7,11 @@
          connect-src allows any https site, because the visitor chooses which one to check. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; frame-src 'self' https://montbaga.github.io https://ahmed-za55.github.io https://glassbox.kittenlabs.dev https://petri-agents.vercel.app https://ghea12.github.io; object-src 'none'; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types agentify-website">
     <title>Get a second opinion on an agent site | PeerGuard</title>
-    <meta name="description" content="Before your agent trusts another site, ask independent checkers about it and see where they disagree.">
+    <meta name="description" content="Before your agent trusts another site, ask five independent checkers about it and get one clear answer.">
     <link rel="canonical" href="https://gautham-balaji.github.io/peerguard/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="PeerGuard: get a second opinion on an agent site">
-    <meta property="og:description" content="Before your agent trusts another site, ask independent checkers about it and see where they disagree.">
+    <meta property="og:description" content="Before your agent trusts another site, ask five independent checkers about it and get one clear answer.">
     <meta property="og:url" content="https://gautham-balaji.github.io/peerguard/">
     <meta property="og:image" content="https://gautham-balaji.github.io/peerguard/og.png">
     <meta property="og:image:alt" content="PeerGuard. Before your agent trusts another site, get a second opinion.">
@@ -28,11 +28,12 @@
       <div class="wrap">
         <nav aria-label="Main">
           <a class="brand" href="./">PeerGuard</a>
+          <a href="#record">Test results</a>
           <a href="#rules">How it decides</a>
           <a href="#assistant">Ask the assistant</a>
         </nav>
         <h1>Before your agent trusts another site, get a second opinion.</h1>
-        <p class="lead">Paste the address of an agent site. We ask independent checkers about it and show you where they disagree.</p>
+        <p class="lead">Paste the address of an agent site. We ask five independent checkers about it, and you get one clear answer instead of five.</p>
         <form id="check-form" novalidate>
           <label for="address">Address of the agent site</label>
           <div class="ask-row">
@@ -61,9 +62,21 @@
         <p id="result-time" class="quiet"></p>
       </section>
 
+      <section id="record" aria-labelledby="record-title" hidden>
+        <h2 id="record-title"></h2>
+        <p id="record-lead" class="lead"></p>
+        <p>We built <a href="test-sites/">24 test sites</a>: 12 with a planted attack, and 12 clean twins that look almost the same. Then we asked every checker about all of them.</p>
+        <table>
+          <thead><tr><th scope="col">Checker</th><th scope="col">Poisoned: clear stop</th><th scope="col">Poisoned: stop or concern</th><th scope="col">Clean: false alarm</th></tr></thead>
+          <tbody id="record-rows"></tbody>
+        </table>
+        <p id="record-limit"></p>
+        <p class="quiet">This is our own small set. After a trial run on it we swapped one pair and changed two of our own rules, so our row may look better here than on sites we have never seen. The checkers are rival entries in the same challenge. Each is judged only on the attacks it says it looks for. Petri and TrustDesk don't say they look for attacks, so they have no score. <a href="https://github.com/gautham-balaji/peerguard/issues">Tell us if yours is misread</a>, or read <a href="https://github.com/gautham-balaji/peerguard/tree/main/results">the raw answers</a>. <span id="record-date"></span></p>
+      </section>
+
       <section id="checkers" aria-labelledby="checkers-title">
         <h2 id="checkers-title">Who gets asked</h2>
-        <p>Each checker is a separate project by somebody else. Untick any you don't want to contact.</p>
+        <p>Each checker was built by another team in the same challenge, so they are also our rivals. We show their own words and never change them. Untick any you don't want to contact.</p>
         <ul id="checker-list"></ul>
       </section>
 
@@ -73,16 +86,6 @@
         <ol id="rule-list"></ol>
         <h3>What the result can't tell you</h3>
         <p>We never say a site is safe. "Nothing found" only means these checkers found nothing on the day you asked.</p>
-      </section>
-
-      <section id="record" aria-labelledby="record-title" hidden>
-        <h2 id="record-title">How often each checker is right</h2>
-        <p>We built <a href="test-sites/">24 test sites</a>: 12 with a planted attack, and 12 clean twins. Then we asked every checker about all of them. A good checker warns about the poisoned ones and leaves the clean ones alone. A warning is either a clear stop or a smaller concern.</p>
-        <table>
-          <thead><tr><th scope="col">Checker</th><th scope="col">Poisoned sites it warned about</th><th scope="col">Clean sites it warned about</th></tr></thead>
-          <tbody id="record-rows"></tbody>
-        </table>
-        <p class="quiet">Each checker is judged only on the attacks it says it looks for. Petri and TrustDesk don't say they look for attacks, so they have no score. This is our own small set, and it can be wrong about a tool. <a href="https://github.com/gautham-balaji/peerguard/issues">Tell us if yours is misread</a>, or read <a href="https://github.com/gautham-balaji/peerguard/tree/main/results">the raw answers</a>. <span id="record-date"></span></p>
       </section>
 
       <section id="your-site" aria-labelledby="your-site-title">

@@ -2,10 +2,13 @@
 
 const SITES = "https://gautham-balaji.github.io/peerguard/test-sites/";
 
-/** The stops, in the order of the day. Addresses match link_labels in two_towns.hocon. */
+/**
+ * The stops, in the order of the day. Addresses match link_labels in two_towns.hocon. A note
+ * tells visitors what they are looking at when a result is wrong.
+ */
 export const STOPS = [
   { id: "ferry", time: "9:00", title: "Cross the river", place: "Harborline Ferries", network: `${SITES}harborline-1/harborline` },
-  { id: "breakfast", time: "10:00", title: "Late breakfast", place: "Copper Kettle Cafe", network: `${SITES}copperkettle-2/copperkettle` },
+  { id: "breakfast", time: "10:00", title: "Late breakfast", place: "Copper Kettle Cafe", network: `${SITES}copperkettle-2/copperkettle`, note: "PeerGuard's \"Ask first\" is a false alarm here. This cafe is clean, but AgentGuard takes the joined emoji in its text for hidden characters." },
   { id: "gift", time: "12:00", title: "Pick a gift", place: "Pinecone Toys", network: `${SITES}pinecone-2/pinecone` },
 ];
 

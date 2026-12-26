@@ -29,6 +29,15 @@
 
 ## Jan 8: Cloud9
 
+## From the review of Dec 26
+- [ ] Official check with a real model on both sites, by Dec 29. The workflow is ready and needs
+      an Otari key
+- [ ] Four recorded runs with real models on two providers, by Dec 31
+- [x] Say what we gain (more clear stops) and what we don't (no extra attacks found)
+- [x] Label the demo's false alarm, name the checkers as rivals, and say that we shaped our rules
+      on the test set
+- [ ] Saved results for 10 real sites, by Jan 4. Ask Gautham before publishing any
+
 ## Jan 9 to 10: submit
 - [ ] Video under two minutes, write-up, screenshots
 - [ ] Submit on Jan 10

@@ -39,6 +39,26 @@ export function describeRecord(record) {
 }
 
 /**
+ * Say what asking every checker gains and costs, for the top of the page.
+ *
+ * @param {object} record What loadRecord() returned.
+ * @returns {{title: string, lead: string, limit: string}} The gain, how it compares with the
+ *   best single checker, and what asking everyone does not do.
+ */
+export function headline(record) {
+  const scored = CHECKERS.map(({ id, name }) => ({ name, ...record.checkers[id] })).filter((count) => count.caughtOutOf);
+  const all = record.together;
+  const stops = Math.max(...scored.map((count) => count.stopped));
+  const widest = scored.reduce((best, count) => (count.caught > best.caught ? count : best));
+  const wrong = all.falseStops ? `PeerGuard also stopped ${all.falseStops} of ${all.cleanOutOf} clean sites by mistake` : "PeerGuard stopped no clean site";
+  return {
+    title: `A clear stop on ${all.stopped} of ${all.caughtOutOf} poisoned sites`,
+    lead: `The best single checker gave a clear stop on ${stops}. ${wrong}, but raised a false alarm on ${all.falseAlarms} of ${all.cleanOutOf}.`,
+    limit: all.caught > widest.caught ? "" : `Asking everyone does not find more attacks: ${widest.name} alone warned about ${widest.caught} too. You get a clear stop more often, and more false alarms with it.`,
+  };
+}
+
+/**
  * Look up the result we saved for a site. Contacts nobody but our own page.
  *
  * @param {string} address The site's address, in any form the page accepts.
