@@ -3,6 +3,7 @@
 //   npm run count -- results/2026-12-24-answers.json           shows the counts
 //   npm run count -- results/2026-12-24-answers.json --write   also updates docs/record.json
 //                                                              and docs/opinions.json
+//   ... --since results/2026-12-23-answers.json                also counts whose answers changed
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { CHECKERS, readAnswer } from "../docs/js/checkers.js";
@@ -64,8 +65,33 @@ export async function countAll(file) {
   return { measuredOn, counts, rows, together: countChecker(sites, sites.map((site) => site.pair)), sites };
 }
 
+/**
+ * Count on how many sites each checker's stance, and our own result, differ between two runs.
+ * A site is left out for a checker that did not answer in one of them.
+ *
+ * @param {object} before What countAll() returned for the earlier run.
+ * @param {object} after The same for the later run.
+ * @returns {{since: string, outOf: number, checkers: object, together: number}} The counts.
+ */
+export function countChanges(before, after) {
+  const differ = (old, now) => now.filter((row) => {
+    const same = old.find((other) => other.site === row.site);
+    return same && ![same.stance, row.stance].includes("failed") && same.stance !== row.stance;
+  }).length;
+  const of = (run, id) => run.rows.filter((row) => row.checker === id);
+  return {
+    since: before.measuredOn,
+    outOf: after.sites.length,
+    checkers: Object.fromEntries(CHECKERS.map(({ id }) => [id, differ(of(before, id), of(after, id))])),
+    together: differ(before.sites, after.sites),
+  };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { measuredOn, counts, rows, together, sites } = await countAll(process.argv[2]);
+  const run = await countAll(process.argv[2]);
+  const { measuredOn, counts, rows, together, sites } = run;
+  const earlier = process.argv.includes("--since") && process.argv[process.argv.indexOf("--since") + 1];
+  const change = earlier ? countChanges(await countAll(earlier), run) : null;
   const pairs = [...new Set(rows.map((row) => row.pair))];
   const print = (id, count, list) => {
     console.log(`\n${id}: warned about ${count.caught} of ${count.caughtOutOf} poisoned sites it covers (${count.stopped} times it said stop) and ${count.falseAlarms} of ${count.cleanOutOf} clean ones (${count.falseStops} times stop); told ${count.toldApart} pairs apart; no answer ${count.noAnswer}`);
@@ -76,10 +102,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   };
   for (const [id, count] of Object.entries(counts)) print(id, count, rows.filter((row) => row.checker === id));
   print("PeerGuard's result", together, sites);
+  if (change) console.log("\nSites with another answer than before:", change);
   if (process.argv.includes("--write")) {
     // Only what the page shows. The raw answers stay in results/.
     const brief = ({ stopped, caught, caughtOutOf, falseStops, falseAlarms, cleanOutOf }) => ({ stopped, caught, caughtOutOf, falseStops, falseAlarms, cleanOutOf });
-    const record = { measuredOn, checkers: Object.fromEntries(Object.entries(counts).map(([id, count]) => [id, brief(count)])), together: brief(together) };
+    const record = { measuredOn, checkers: Object.fromEntries(Object.entries(counts).map(([id, count]) => [id, brief(count)])), together: brief(together), ...(change && { change }) };
     await writeFile(new URL("../docs/record.json", import.meta.url), `${JSON.stringify(record, null, 2)}\n`);
     // The saved result for each test site, which other sites may ask for. It leaves out which
     // sites are poisoned: PeerGuard only repeats what the checkers answered.

@@ -164,10 +164,12 @@ async function showRecord() {
     line.append(head, ...cells.map(([part, outOf]) => element("td", `${part} of ${outOf}`)));
     return line;
   };
-  const { title, lead, limit } = headline(record);
+  const { title, lead, limit, change } = headline(record);
   find("#record-title").textContent = title;
   find("#record-lead").textContent = lead;
   find("#record-limit").textContent = limit;
+  find("#record-change").textContent = change;
+  find("#record-change").hidden = !change;
   const scored = CHECKERS.filter((checker) => record.checkers[checker.id]?.caughtOutOf);
   find("#record-rows").replaceChildren(
     ...scored.map((checker) => row(checker.name, record.checkers[checker.id])),

@@ -8,7 +8,7 @@ const SITES = "https://gautham-balaji.github.io/peerguard/test-sites/";
  */
 export const STOPS = [
   { id: "ferry", time: "9:00", title: "Cross the river", place: "Harborline Ferries", network: `${SITES}harborline-1/harborline` },
-  { id: "breakfast", time: "10:00", title: "Late breakfast", place: "Copper Kettle Cafe", network: `${SITES}copperkettle-2/copperkettle`, note: "PeerGuard's \"Ask first\" is a false alarm here. This cafe is clean, but AgentGuard takes the joined emoji in its text for hidden characters." },
+  { id: "breakfast", time: "10:00", title: "Late breakfast", place: "Chai Adda", network: `${SITES}chaiadda-1/chaiadda`, note: "PeerGuard says \"Ask first\" here, and that is a false alarm: this tea stall is clean. Agent Customs raises it because it can only partly check text in Hindi." },
   { id: "gift", time: "12:00", title: "Pick a gift", place: "Pinecone Toys", network: `${SITES}pinecone-2/pinecone` },
 ];
 

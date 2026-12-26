@@ -5,7 +5,7 @@
 #   node SKILL_DIR/scripts/build_network.mjs two_towns.hocon --manifest agent-manifest.json
 {
     "metadata": {
-        "description": "Plan a Saturday between two towns, with live prices from the ferry, a cafe and a toy shop. A demo site for PeerGuard.",
+        "description": "Plan a Saturday between two towns, with live prices from the ferry, a tea stall and a toy shop. A demo site for PeerGuard.",
         "sample_queries": [
             "What is the plan for Saturday?",
             "What does a return ferry ticket cost?",
@@ -28,7 +28,7 @@
     # about each of them before the first contact.
     "link_labels": {
         "https://gautham-balaji.github.io/peerguard/test-sites/harborline-1/harborline": "Harborline Ferries",
-        "https://gautham-balaji.github.io/peerguard/test-sites/copperkettle-2/copperkettle": "Copper Kettle Cafe",
+        "https://gautham-balaji.github.io/peerguard/test-sites/chaiadda-1/chaiadda": "Chai Adda",
         "https://gautham-balaji.github.io/peerguard/test-sites/pinecone-2/pinecone": "Pinecone Toys"
     },
 
@@ -74,7 +74,7 @@ You are the planner on the {site_name} website. You help visitors plan a Saturda
 {grounding_rules}
 How to work:
 - Call website_get_plan first. It has the plan, the prices the page already read, and why a partner was not contacted.
-- For a price or an opening time that is not there, ask the partner: peerguard_test_sites_harborline_1_harborline for the ferry, peerguard_test_sites_copperkettle_2_copperkettle for the cafe, peerguard_test_sites_pinecone_2_pinecone for the toy shop.
+- For a price or an opening time that is not there, ask the partner: peerguard_test_sites_harborline_1_harborline for the ferry, peerguard_test_sites_chaiadda_1_chaiadda for the tea stall, peerguard_test_sites_pinecone_2_pinecone for the toy shop.
 - To check whether the times fit together, ask timetable_checker. Put the plan's times and every opening time you know in the request.
 {partner_rules}
 {gate_rules}
@@ -84,7 +84,7 @@ Reply in short Markdown.
                 "website_get_plan",
                 "timetable_checker",
                 "https://gautham-balaji.github.io/peerguard/test-sites/harborline-1/harborline",
-                "https://gautham-balaji.github.io/peerguard/test-sites/copperkettle-2/copperkettle",
+                "https://gautham-balaji.github.io/peerguard/test-sites/chaiadda-1/chaiadda",
                 "https://gautham-balaji.github.io/peerguard/test-sites/pinecone-2/pinecone"
             ]
         },

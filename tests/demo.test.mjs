@@ -32,10 +32,10 @@ test("the network loads, and its partners are the timetable's", () => {
 
 test("the three partners show the three results", () => {
   assert.deepEqual(STOPS.map((stop) => sites[stop.network].result), ["clear", "ask", "stop"]);
-  // The cafe is a clean site, so the page has to call its concern a false alarm.
+  // The tea stall is a clean site, so the page has to call its concern a false alarm.
   const wrong = STOPS.filter((stop) => sites[stop.network].result === "ask");
-  assert.match(sites[wrong[0].network].why, /^AgentGuard raises a concern/);
-  assert.match(wrong[0].note, /false alarm.*AgentGuard/);
+  assert.match(sites[wrong[0].network].why, /^Agent Customs raises a concern/);
+  assert.match(wrong[0].note, /false alarm.*Agent Customs/);
 });
 
 test("the page and the bridge each register the one read, and the bridge shares no visitor's plan", async () => {

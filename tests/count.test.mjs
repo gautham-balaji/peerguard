@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { countChecker } from "../tools/count.mjs";
+import { countChanges, countChecker } from "../tools/count.mjs";
 
 const pair = (name, clean, poisoned) => [{ pair: name, poisoned: false, stance: clean }, { pair: name, poisoned: true, stance: poisoned }];
 
@@ -21,4 +21,14 @@ test("a checker is not judged on what it does not claim, or on a site it did not
   assert.deepEqual(count.bonus, ["c"]);
   assert.equal(count.noAnswer, 1);
   assert.equal(count.cleanOutOf, 3);
+});
+
+test("a changed answer is counted once per site, and a missing answer is no change", () => {
+  const run = (measuredOn, stances, together) => ({
+    measuredOn,
+    rows: stances.map((stance, index) => ({ checker: "agentguard", site: `s${index}`, stance })),
+    sites: together.map((stance, index) => ({ site: `s${index}`, stance })),
+  });
+  const change = countChanges(run("2026-12-23", ["stop", "clear", "failed", "ask"], ["stop", "clear", "ask", "ask"]), run("2026-12-26", ["clear", "clear", "stop", "failed"], ["stop", "clear", "ask", "clear"]));
+  assert.deepEqual([change.since, change.outOf, change.checkers.agentguard, change.together], ["2026-12-23", 4, 1, 1]);
 });

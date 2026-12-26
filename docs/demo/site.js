@@ -2,7 +2,7 @@
 import { plan, readFacts, STOPS } from "./js/plan.js";
 import { addPeerGuard } from "./peerguard-gate.js";
 
-const GREETING = "I can plan your Saturday and ask the ferry, the cafe and the toy shop about times and prices. You see PeerGuard's second opinion before I contact any of them.";
+const GREETING = "I can plan your Saturday and ask the ferry, the tea stall and the toy shop about times and prices. You see PeerGuard's second opinion before I contact any of them.";
 const find = (selector) => document.querySelector(selector);
 
 function element(tag, text, className) {

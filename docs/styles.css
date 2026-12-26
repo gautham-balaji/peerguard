@@ -142,7 +142,7 @@ main > section > h2 + p, #your-site p + p { margin-top: .75rem; }
 #record thead th { font-size: 1rem; color: var(--soft); vertical-align: bottom; line-height: 1.25; }
 #record td { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 #record .together th, #record .together td { font-weight: 700; border-bottom: 0; }
-#record .lead + p, #record-limit, #record .quiet { margin-top: 1.25rem; }
+#record .lead + p, #record-limit, #record-change, #record .quiet { margin-top: 1.25rem; }
 
 footer { background: var(--tint); padding-block: 2.5rem; font-size: 1rem; }
 footer p + p { margin-top: .75rem; }

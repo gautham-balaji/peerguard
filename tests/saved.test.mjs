@@ -45,6 +45,9 @@ test("the headline gives the gain and the cost, and claims no attack that one ch
   const { title, lead, limit } = headline(record);
   assert.equal(title, "A clear stop on 8 of 12 poisoned sites");
   assert.equal(lead, "The best single checker gave a clear stop on 4. PeerGuard stopped no clean site, but raised a false alarm on 4 of 12.");
-  assert.match(limit, /does not find more attacks: Agent Customs alone warned about 10 too/);
+  assert.match(limit, /does not find more attacks: Agent Customs alone warned about 10 too, with 3 false alarms\. .*Agent Customs said stop 3 times, and PeerGuard 8 times\./);
+  assert.equal(headline(record).change, "");
+  const change = { since: "2026-12-23", outOf: 24, checkers: { "agent-customs": 0, agentguard: 5 }, together: 1 };
+  assert.equal(headline({ ...record, change }).change, "Checkers change too. Since our run of December 23, AgentGuard's answer changed on 5 of 24 sites. PeerGuard's result changed on 1.");
   assert.equal(headline({ ...record, together: count(8, 11, 4) }).limit, "");
 });

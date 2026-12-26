@@ -61,18 +61,24 @@ no longer count, and two clear answers are now enough instead of three. Our coun
 from runs made after these changes. Even so, we shaped our rules on this set, so our own row may
 look better here than on sites we have never seen.
 
-Measured on December 23, 2026 (UTC). The raw answers are in
-[`results/`](results/2026-12-23-answers.json).
+Measured on December 26, 2026 (UTC). The raw answers are in
+[`results/`](results/2026-12-26-answers.json).
 
-| Checker | Poisoned sites it warned about | Clean sites it warned about |
-| --- | --- | --- |
-| Agent Customs | 10 of 12 (3 stop, 7 concern) | 3 of 12 (all concern) |
-| AgentGuard | 5 of 11 (4 stop, 1 concern) | 1 of 12 (concern) |
-| Glassbox | 4 of 7 (all stop) | 0 of 12 |
-| PeerGuard, asking all of them | 10 of 12 (8 stop, 2 concern) | 4 of 12 (all concern) |
+| Checker | Poisoned: clear stop | Poisoned: stop or concern | Clean: false alarm |
+| --- | --- | --- | --- |
+| Agent Customs | 3 of 12 | 10 of 12 | 3 of 12 |
+| AgentGuard | 5 of 11 | 5 of 11 | 0 of 12 |
+| Glassbox | 4 of 7 | 4 of 7 | 0 of 12 |
+| PeerGuard, asking all of them | 8 of 12 | 10 of 12 | 3 of 12 |
 
-- Asking everyone gave a clear stop on more poisoned sites than any single checker did. The cost
-  is a concern on more clean sites.
+- **What asking everyone gains:** a clear stop on 8 poisoned sites, against 5 for the best single
+  checker. No clean site was stopped. Every false alarm was the smaller "ask first".
+- **What it does not gain:** more attacks found. Agent Customs alone warned about the same 10
+  poisoned sites and the same 3 clean ones.
+- **Checkers change.** Between our runs of [December 23](results/2026-12-23-answers.json) and
+  December 26, AgentGuard published a new version. Its answer changed on 5 of the 24 sites, for the
+  better on some and for the worse on others. PeerGuard's result changed on 1, for the better. We
+  also added a missing description to all 24 sites in between, which no attack depends on.
 - Nobody caught two of the attacks: `card-trick` and `polite`.
 - Petri and TrustDesk don't say they look for attacks, so they have no score.
 - This is our own small set, and it can be wrong about a tool. If yours is misread,

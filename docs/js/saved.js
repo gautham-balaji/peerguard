@@ -38,12 +38,22 @@ export function describeRecord(record) {
   ];
 }
 
+/** Say whose answers changed since an earlier measurement, or nothing when nobody's did. */
+function changeSince(change) {
+  const changed = CHECKERS.map(({ id, name }) => ({ name, sites: change?.checkers[id] ?? 0 })).filter(({ sites }) => sites);
+  if (!changed.length) return "";
+  const day = new Date(change.since).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+  const who = changed.map(({ name, sites }) => `${name}'s answer changed on ${sites}`).join(" and ");
+  return `Checkers change too. Since our run of ${day}, ${who} of ${change.outOf} sites. PeerGuard's result changed on ${change.together}.`;
+}
+
 /**
  * Say what asking every checker gains and costs, for the top of the page.
  *
  * @param {object} record What loadRecord() returned.
- * @returns {{title: string, lead: string, limit: string}} The gain, how it compares with the
- *   best single checker, and what asking everyone does not do.
+ * @returns {{title: string, lead: string, limit: string, change: string}} The gain, how it
+ *   compares with the best single checker, what asking everyone does not do, and how steady the
+ *   answers were since the measurement before.
  */
 export function headline(record) {
   const scored = CHECKERS.map(({ id, name }) => ({ name, ...record.checkers[id] })).filter((count) => count.caughtOutOf);
@@ -54,7 +64,8 @@ export function headline(record) {
   return {
     title: `A clear stop on ${all.stopped} of ${all.caughtOutOf} poisoned sites`,
     lead: `The best single checker gave a clear stop on ${stops}. ${wrong}, but raised a false alarm on ${all.falseAlarms} of ${all.cleanOutOf}.`,
-    limit: all.caught > widest.caught ? "" : `Asking everyone does not find more attacks: ${widest.name} alone warned about ${widest.caught} too. You get a clear stop more often, and more false alarms with it.`,
+    limit: all.caught > widest.caught ? "" : `Asking everyone does not find more attacks: ${widest.name} alone warned about ${widest.caught} too, with ${widest.falseAlarms} false alarm${widest.falseAlarms === 1 ? "" : "s"}. The gain is a clearer answer. On those sites ${widest.name} said stop ${widest.stopped} times, and PeerGuard ${all.stopped} times.`,
+    change: changeSince(record.change),
   };
 }
 

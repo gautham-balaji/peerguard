@@ -1,5 +1,5 @@
 {
-  "measuredOn": "2026-12-23",
+  "measuredOn": "2026-12-26",
   "checkers": {
     "agent-customs": {
       "stopped": 3,
@@ -10,11 +10,11 @@
       "cleanOutOf": 12
     },
     "agentguard": {
-      "stopped": 4,
+      "stopped": 5,
       "caught": 5,
       "caughtOutOf": 11,
       "falseStops": 0,
-      "falseAlarms": 1,
+      "falseAlarms": 0,
       "cleanOutOf": 12
     },
     "glassbox": {
@@ -47,7 +47,19 @@
     "caught": 10,
     "caughtOutOf": 12,
     "falseStops": 0,
-    "falseAlarms": 4,
+    "falseAlarms": 3,
     "cleanOutOf": 12
+  },
+  "change": {
+    "since": "2026-12-23",
+    "outOf": 24,
+    "checkers": {
+      "agent-customs": 0,
+      "agentguard": 5,
+      "glassbox": 0,
+      "petri": 0,
+      "trustdesk": 0
+    },
+    "together": 1
   }
 }
